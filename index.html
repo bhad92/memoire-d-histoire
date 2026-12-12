@@ -308,6 +308,25 @@ dialog::backdrop{background:rgba(10,15,40,.45)}
 .dlg input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
 .muted{color:var(--muted);font-size:14px}
 
+/* ---------- Menu rabattable ---------- */
+.app{transition:grid-template-columns .25s ease}
+.menu-toggle{margin-left:auto;width:32px;height:32px;padding:0;border-radius:9px;background:transparent;border-color:transparent;color:var(--muted)}
+.menu-toggle:hover{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.menu-toggle svg,.menu-open svg{width:18px;height:18px;transition:transform .25s ease}
+.menu-open{position:fixed;top:16px;left:16px;z-index:40;width:42px;height:42px;padding:0;border-radius:12px;background:var(--surface);box-shadow:0 6px 18px -8px rgba(15,20,45,.3)}
+.app.collapsed{grid-template-columns:0 minmax(0,1fr)}
+.app.collapsed .side{visibility:hidden;overflow:hidden;padding-left:0;padding-right:0;border-right-width:0}
+.app.collapsed .main{padding-left:max(76px,clamp(20px,4.5vw,72px))}
+@media (max-width:899px){
+  .menu-open{display:none}
+  .app.collapsed .side{visibility:visible;overflow:visible}
+  .app.collapsed .main{padding-left:20px}
+  .app.collapsed .search,.app.collapsed .navblk-subj{display:none}
+  .app.collapsed .menu-toggle svg{transform:rotate(-90deg)}
+  .menu-toggle svg{transform:rotate(90deg)}
+}
+@media (prefers-reduced-motion: reduce){.app,.menu-toggle svg{transition:none}}
+
 /* ---------- Téléphone et tablette ---------- */
 @media (max-width:899px){
   .app{display:flex;flex-direction:column}
@@ -338,11 +357,13 @@ dialog::backdrop{background:rgba(10,15,40,.45)}
 </style>
 </head>
 <body>
+<button type="button" class="menu-open" id="menuOpen" aria-controls="side" aria-label="Afficher le menu" title="Afficher le menu" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <div class="app">
-  <aside class="side" aria-label="Menu">
+  <aside class="side" id="side" aria-label="Menu">
     <div class="brandrow">
       <svg viewBox="0 0 28 28" aria-hidden="true"><line x1="3" y1="14" x2="25" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="14" r="3" fill="currentColor"/><circle cx="14" cy="14" r="3" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="14" r="3" fill="var(--bg)" stroke="currentColor" stroke-width="2"/></svg>
       <span>Mémoire d’histoire</span>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-controls="side" aria-expanded="true" aria-label="Masquer le menu" title="Masquer le menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="search" role="search">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--muted)" stroke-width="1.8"/><line x1="11" y1="11" x2="15" y2="15" stroke="var(--muted)" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -2174,6 +2195,23 @@ route(false);
 setSync(SYNC.token?"saving":"local");
 syncNow();
 setupSyncDialog();
+/* Menu rabattable (mémorisé dans ce navigateur) */
+(function(){
+  const app=document.querySelector(".app"), tog=$("menuToggle"), opn=$("menuOpen");
+  function setMenu(collapsed,save){
+    app.classList.toggle("collapsed",collapsed);
+    tog.setAttribute("aria-expanded",String(!collapsed));
+    const label=collapsed?"Afficher le menu":"Masquer le menu";
+    tog.setAttribute("aria-label",label);tog.title=label;
+    opn.hidden=!collapsed;
+    if(save)try{localStorage.setItem("memoire-menu",collapsed?"1":"0");}catch(e){}
+    setTimeout(()=>{if(!S.prophets&&view==="periodes")drawLabels();},280);
+  }
+  tog.onclick=()=>setMenu(!app.classList.contains("collapsed"),true);
+  opn.onclick=()=>{setMenu(false,true);tog.focus();};
+  let c=false;try{c=localStorage.getItem("memoire-menu")==="1";}catch(e){}
+  setMenu(c,false);
+})();
 </script>
 <script>
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
