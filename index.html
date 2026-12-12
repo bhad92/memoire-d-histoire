@@ -327,6 +327,68 @@ dialog::backdrop{background:rgba(10,15,40,.45)}
 }
 @media (prefers-reduced-motion: reduce){.app,.menu-toggle svg{transition:none}}
 
+/* ---------- Révision du jour ---------- */
+.streak{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;margin:0 0 36px}
+.streak>div:not(.days){display:flex;flex-direction:column}
+.streak b{font-family:var(--serif);font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.streak span{font-size:13.5px;color:var(--muted);margin-top:4px}
+.streak .stat{flex-basis:100%;margin:0}
+.days{display:flex;gap:7px;align-items:center}
+.days i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.days i.on{background:var(--accent)}
+.days i.today{outline:2px solid var(--accent);outline-offset:2px}
+/* ---------- Repères ---------- */
+#rep .vh3{margin-top:52px}
+#rep .note{color:var(--muted);font-size:15px;line-height:1.6;max-width:62ch;margin:-8px 0 22px}
+.dyn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dyn a{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:inset 3px 0 0 var(--accent)}
+.dyn a:hover{border-color:var(--accent)}
+.dyn span{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree li{position:relative}
+.tn{display:inline-flex;flex-direction:column;gap:2px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--surface);max-width:min(100%,420px)}
+.tname{font-weight:600;font-size:15.5px}
+.tname a{color:var(--accent);text-decoration:none}
+.tname a:hover{text-decoration:underline}
+.trel{font-size:12.5px;color:var(--muted)}
+.tdate{font-size:13.5px;color:var(--muted);line-height:1.45}
+.grp>.tn{background:transparent;border-style:dashed}
+.grp>.tn .tname{font-weight:500;font-style:italic}
+.tree ul.only>li{padding-top:16px}
+.tree ul.only>li::before{content:"";position:absolute;left:22px;top:0;height:16px;border-left:1.5px solid var(--coast)}
+.tree ul.multi{margin-left:22px;padding-left:22px;padding-top:4px}
+.tree ul.multi>li{padding-top:12px}
+.tree ul.multi>li::before{content:"";position:absolute;left:-22px;top:36px;width:20px;border-top:1.5px solid var(--coast)}
+.tree ul.multi>li::after{content:"";position:absolute;left:-22px;top:-4px;bottom:0;border-left:1.5px solid var(--coast)}
+.tree ul.multi>li:last-child::after{bottom:auto;height:41px}
+.conv{display:grid;gap:28px;max-width:760px}
+.conv label{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}
+.conv input{font:inherit;font-size:22px;font-variant-numeric:tabular-nums;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:150px}
+.conv .out{font-family:var(--serif);font-size:18px;line-height:1.6;margin:12px 0 0;max-width:60ch}
+.conv .todayh{font-family:var(--serif);font-size:20px;margin:0}
+.conv .note{margin:0!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-size:14px;font-weight:500;padding:7px 12px}
+.pmap{max-width:680px}
+#pmap{width:100%;height:auto;display:block;border-radius:12px}
+#pmap .pp:focus{outline:none}
+#pmap .pp:focus-visible circle:nth-child(2){stroke-width:3px}
+#pmInfo a{color:var(--accent)}
+/* ---------- Frise comparée ---------- */
+.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.cmpin{position:relative}
+.cmp .tick{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.cmp .tick span{position:absolute;top:10px;left:5px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lane{position:absolute;left:0}
+.lane .lh{position:sticky;left:14px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--lc);background:var(--surface);padding:2px 8px 2px 0}
+.lane .si{width:20px;height:20px;display:inline-flex}
+.lane .si svg{width:100%;height:100%}
+.cb{position:absolute;display:block;color:var(--ink);text-decoration:none;border-radius:6px}
+.cbar{display:block;height:8px;border-radius:5px;background:var(--lc)}
+.ct{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;margin-top:6px}
+.cd{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
+.cb:hover .ct{color:var(--lc)}
+@media (max-width:600px){.tree ul.multi{margin-left:10px;padding-left:16px}.tree ul.multi>li::before{left:-16px;width:14px}.tree ul.multi>li::after{left:-16px}.tree ul.only>li::before{left:16px}}
 /* ---------- Téléphone et tablette ---------- */
 @media (max-width:899px){
   .app{display:flex;flex-direction:column}
@@ -420,6 +482,12 @@ dialog::backdrop{background:rgba(10,15,40,.45)}
       <div class="pager" id="pager"></div>
     </section>
 
+    <section class="view" id="v-revision" hidden>
+      <h2 class="vtitle">Révision du jour</h2>
+      <p class="intro">Douze cartes tirées des trois rubriques, en priorité celles que tu dois revoir. Termine une série chaque jour pour faire grandir ta série de jours.</p>
+      <div id="daily"></div>
+    </section>
+
     <section class="view" id="v-flashcards" hidden>
       <h2 class="vtitle">Flashcards</h2>
       <p class="intro">Une question au recto, la réponse au verso. Les cartes que tu ne savais pas reviennent plus vite dans la série.</p>
@@ -442,6 +510,18 @@ dialog::backdrop{background:rgba(10,15,40,.45)}
       <h2 class="vtitle">Thèmes</h2>
       <p class="intro">Des fils rouges qui traversent les périodes. Chaque ligne renvoie à sa fiche.</p>
       <div class="themes" id="themesList"></div>
+    </section>
+
+    <section class="view" id="v-reperes" hidden>
+      <h2 class="vtitle" id="repTitle"></h2>
+      <p class="intro" id="repIntro"></p>
+      <div id="rep"></div>
+    </section>
+
+    <section class="view" id="v-comparee" hidden>
+      <h2 class="vtitle">Frise comparée</h2>
+      <p class="intro">Le Maroc et le monde musulman sur un même axe, de 500 à aujourd’hui. Touche une période pour ouvrir sa fiche.</p>
+      <div class="cmp" id="cmp"></div>
     </section>
 
     <section class="view" id="v-glossaire" hidden>
@@ -1261,6 +1341,93 @@ const PROPHET_THEMES=[
    items:"AUTO"}
 ];
 
+/* ====================== COMPLÉMENTS (thèmes, arbres, cartes) ====================== */
+THEMES.push(
+  {title:"Le patrimoine mondial de l’UNESCO", intro:"Neuf sites marocains sont inscrits au patrimoine mondial. Tous sont culturels, et chacun raconte une époque.",
+   items:[["1981 · Médina de Fès","Fondée par les Idrissides, l’une des plus grandes villes médiévales piétonnes au monde.",2],["1985 · Médina de Marrakech","Capitale almoravide puis almohade : Koutoubia, remparts, place Jemaa el-Fna.",3],["1987 · Ksar d’Aït-Ben-Haddou","Village fortifié en terre crue sur l’ancienne route caravanière du sud.",5],["1996 · Meknès","Ville impériale de Moulay Ismaïl, ceinte de dizaines de kilomètres de remparts.",5],["1997 · Volubilis","Ville maurétanienne puis romaine, près de Meknès.",1],["1997 · Médina de Tétouan","Rebâtie par des réfugiés andalous après 1492.",4],["2001 · Médina d’Essaouira","Port fortifié construit au XVIIIe siècle par Mohammed ben Abdallah, l’ancienne Mogador.",5],["2004 · Mazagan (El Jadida)","Ville fortifiée portugaise du XVIe siècle et sa citerne voûtée.",4],["2012 · Rabat","Capitale moderne et ville historique : la ville du protectorat côtoie la kasbah des Oudayas et le Chellah.",6]]},
+  {title:"Les femmes de l’histoire marocaine", intro:"Fondatrices, conseillères, gouverneures, militantes : quelques femmes qui ont pesé sur l’histoire du pays.",
+   items:[["859 · Fatima al-Fihriya","Elle fonde à Fès la mosquée Quaraouiyine, devenue l’une des plus anciennes universités du monde.",2],["859 · Mariam al-Fihriya","Sa sœur fonde la mosquée des Andalous, sur l’autre rive de Fès.",2],["XIe s. · Zaynab an-Nafzawiyya","Épouse et conseillère de Youssef ibn Tachfine, réputée pour son influence dans l’essor almoravide.",3],["≈ 1515–1542 · Sayyida al-Hurra","Gouverneure de Tétouan, elle mène la course en Méditerranée contre les Portugais et les Espagnols.",4],["XVIIIe s. · Lalla Khnata bent Bakkar","Épouse lettrée de Moulay Ismaïl, elle joue un rôle politique sous le règne de son fils Moulay Abdallah.",5],["1944 · Malika al-Fassi","Seule femme parmi les signataires du Manifeste de l’indépendance.",6],["1947 · Lalla Aïcha","Fille de Mohammed V, elle prononce à Tanger un discours en faveur de l’instruction des filles.",6],["2004 · Moudawana","Le nouveau code de la famille renforce les droits des femmes.",7]]},
+  {title:"Les Juifs du Maroc", intro:"Une présence de plus de deux mille ans, qui a façonné les villes, le commerce et la culture du pays.",
+   items:[["Antiquité","Une inscription funéraire en hébreu atteste une présence juive à Volubilis à l’époque romaine.",1],["Moyen Âge","Des communautés juives vivent dans les villes et dans les vallées de l’Atlas et du Draa, parlant arabe ou amazigh.",2],["XIIe s.","Les Almohades imposent la conversion. Le philosophe Maïmonide séjourne alors à Fès.",3],["1438","Création à Fès du premier mellah, quartier juif voisin du palais.",3],["1492–1497","Les Juifs expulsés d’Espagne puis du Portugal s’installent à Fès, Tétouan, Salé ou Marrakech.",4],["XVIIIe–XIXe s.","À Essaouira, des négociants juifs, les « marchands du sultan », dominent le commerce avec l’Europe.",5],["1940–1942","Le régime de Vichy applique des lois antijuives au Maroc. La mémoire marocaine retient que Mohammed V s’est posé en protecteur de ses sujets juifs.",6],["1948–1970","La plupart des quelque 250 000 Juifs marocains émigrent, surtout vers Israël, la France et le Canada.",7],["2011","La constitution reconnaît l’affluent hébraïque de l’identité marocaine.",7]]}
+);
+ISLAM_THEMES.unshift(
+  {title:"Les cinq piliers", intro:"Les cinq obligations de base du musulman, fixées du vivant du Prophète.",
+   items:[["Chahada","La profession de foi : « Il n’y a de dieu que Dieu et Muhammad est son messager. »",1],["Salat","Les cinq prières quotidiennes, tourné vers La Mecque.",1],["Zakat","L’aumône obligatoire : une part de ses biens donnée chaque année aux pauvres.",1],["Sawm","Le jeûne du mois de ramadan, de l’aube au coucher du soleil.",1],["Hajj","Le pèlerinage à La Mecque, au moins une fois dans sa vie pour qui le peut.",1]]},
+  {title:"Le calendrier et les fêtes", intro:"Le calendrier hégirien est lunaire : son année compte environ 354 jours, onze de moins que l’année solaire. Les fêtes avancent donc d’environ onze jours chaque année.",
+   items:[["An 1","Le calendrier commence avec l’Hégire, en 622.",1],["≈ 638","Le calife Omar fixe ce calendrier pour dater les actes de l’État.",2],["Les 12 mois","Mouharram, Safar, Rabi’ al-awwal, Rabi’ ath-thani, Joumada al-oula, Joumada ath-thania, Rajab, Cha’ban, Ramadan, Chawwal, Dhou al-Qi’da, Dhou al-Hijja.",1],["27 ramadan","Laylat al-Qadr, la « nuit du destin », souvent fêtée le 27 : elle commémore la première révélation.",1],["1er chawwal","Aïd al-Fitr, la fête de la rupture du jeûne.",1],["10 dhou al-hijja","Aïd al-Adha, pendant le pèlerinage, en souvenir du sacrifice d’Ibrahim.",1],["10 mouharram","Achoura : jour de jeûne pour les sunnites, deuil de Hussein pour les chiites.",3],["12 rabi’ al-awwal","Mawlid, la naissance du Prophète, très fêtée au Maghreb.",1]]}
+);
+ISLAM_THEMES.push(
+  {title:"L’islam en Afrique de l’Ouest", intro:"L’islam traverse le Sahara avec les caravanes, puis devient la religion de grands royaumes du Sahel.",
+   items:[["VIIIe–XIe s.","Des marchands berbères et arabes apportent l’islam par les routes transsahariennes.",4],["≈ 1040","Le royaume du Tekrour, sur le fleuve Sénégal, adopte l’islam. Les Almoravides naissent dans le Sahara voisin.",4],["1324","Mansa Moussa, roi du Mali, fait le pèlerinage de La Mecque. Il dépense tant d’or au Caire que son cours y baisse.",6],["XIVe–XVIe s.","Tombouctou devient une ville de savants, avec les mosquées de Djinguereber et de Sankoré.",6],["1591","L’armée marocaine d’Ahmed al-Mansour prend Tombouctou.",7],["1804","Ousmane dan Fodio fonde le califat de Sokoto, dans l’actuel Nigeria.",7],["XIXe s.","Les confréries soufies se répandent : Tijaniyya, liée à Fès, et Mouridiyya, fondée au Sénégal par Amadou Bamba.",8],["Aujourd’hui","Le Sénégal, le Mali et le Niger sont musulmans à plus de 90 %, le Nigeria à environ moitié.",8]]},
+  {title:"L’islam en Asie", intro:"La majorité des musulmans vivent aujourd’hui en Asie. L’islam y arrive par la conquête au Sind, mais surtout par le commerce maritime.",
+   items:[["711","Muhammad ibn al-Qasim conquiert le Sind, dans l’actuel Pakistan.",3],["VIIIe–XIIIe s.","Des marchands arabes et persans s’installent dans les ports de l’Inde et de la Chine du Sud.",4],["1206","Fondation du sultanat de Delhi, qui domine le nord de l’Inde.",6],["Fin XIIIe s.","Samudra Pasai, à Sumatra, premier royaume musulman connu d’Asie du Sud-Est. Ibn Battuta y passe en 1345.",6],["XVe s.","Le sultanat de Malacca, grand carrefour commercial, diffuse l’islam dans l’archipel malais.",7],["1405–1433","L’amiral chinois Zheng He, musulman, mène sept expéditions jusqu’en Arabie et en Afrique.",7],["XVe–XVIe s.","Selon la tradition, les « neuf saints » (Wali Songo) répandent l’islam à Java.",7],["Aujourd’hui","L’Indonésie est le pays qui compte le plus de musulmans. Environ 60 % des musulmans vivent en Asie et dans le Pacifique.",8]]}
+);
+PROPHET_THEMES.push(
+  {title:"Les autres figures du Coran", intro:"Le Coran évoque aussi des hommes et des femmes qui ne sont pas prophètes. Certains sont nommés, d’autres seulement décrits ; leur nom vient alors de la tradition.",
+   items:[["Hawwa (Ève)","L’épouse d’Adam. Le Coran ne la nomme pas.",0],["Qabil et Habil","Les fils d’Adam, au cœur du récit du premier meurtre (5:27-31).",0],["Hajar (Agar)","La mère d’Ismaïl. Sa course entre Safa et Marwa est refaite pendant le pèlerinage.",2],["L’épouse d’al-Aziz","Elle tente de séduire Youssouf (sourate 12). La tradition la nomme Zulaykha.",2],["Assia","L’épouse de Pharaon, croyante, qui recueille Moussa bébé (28:9, 66:11).",3],["Pharaon et Qaroun","Le tyran qui s’oppose à Moussa, et l’homme riche englouti par la terre (28:76-82).",3],["Al-Khidr","Le serviteur savant que Moussa suit pour apprendre (18:60-82). Le Coran ne le nomme pas.",3],["Talout et Jalout","Saül et Goliath : Dawoud tue Jalout (2:246-251).",3],["La reine de Saba","Elle rend visite à Souleymane et se soumet à Dieu (27:20-44). La tradition la nomme Bilqis.",3],["Luqman le sage","Un sage qui donne des conseils à son fils (sourate 31).",null],["Dhou al-Qarnayn","Un roi voyageur qui bâtit un rempart contre Ya’jouj et Ma’jouj (18:83-98).",null],["Les gens de la Caverne","De jeunes croyants endormis plus de trois cents ans dans une grotte (18:9-26).",null],["Maryam","La mère d’Issa, seule femme nommée dans le Coran. La sourate 19 porte son nom.",4],["L’épouse d’Imran","La mère de Maryam, qui voue son enfant à Dieu (3:35-36).",4],["Abou Lahab","L’oncle et adversaire du Prophète, visé par la sourate 111.",4],["Zayd ibn Haritha","Le seul compagnon du Prophète nommé dans le Coran (33:37).",4]]}
+);
+/* Arbres : n nom, d note, r lien avec le parent, c enfants, g groupe (pas une personne) */
+const DYNASTIES=[["Idrissides","789 → 974",2],["Almoravides","1040 → 1147",3],["Almohades","1147 → 1269",3],["Mérinides","1244 → 1465",3],["Wattassides","1472 → 1554",4],["Saadiens","1549 → 1659",4],["Alaouites","depuis 1666",5]];
+const TREE_SAAD={n:"Mohammed ach-Cheikh",d:"1549 → 1557",c:[
+  {n:"Abdallah al-Ghalib",r:"fils",d:"1557 → 1574",c:[{n:"Mohammed al-Moutawakkil",r:"fils",d:"1574 → 1576 · tué à la bataille des Trois Rois"}]},
+  {n:"Abd al-Malik",r:"fils",d:"1576 → 1578 · mort à la bataille des Trois Rois"},
+  {n:"Ahmed al-Mansour",r:"fils",d:"1578 → 1603 · « le Victorieux »",c:[{n:"Ses fils",g:1,d:"Zaydan, Abou Faris, al-Ma’moun : guerre de succession, le royaume se divise jusqu’en 1659"}]}]};
+const TREE_ALAOUI={n:"Moulay Chérif",g:1,d:"chef de la famille au Tafilalet, mort en 1659",c:[
+  {n:"Moulay Rachid",r:"fils",d:"1666 → 1672 · réunifie le pays"},
+  {n:"Moulay Ismaïl",r:"fils",d:"1672 → 1727 · Meknès capitale",c:[
+    {n:"Moulay Abdallah",r:"fils",d:"1729 → 1757 · règne plusieurs fois interrompu",c:[
+      {n:"Mohammed III (ben Abdallah)",r:"fils",d:"1757 → 1790 · fonde Essaouira",c:[
+        {n:"Moulay Yazid",r:"fils",d:"1790 → 1792"},
+        {n:"Moulay Slimane",r:"fils",d:"1792 → 1822"},
+        {n:"Moulay Hicham",r:"fils",g:1,d:"n’a pas régné",c:[
+          {n:"Moulay Abderrahmane",r:"fils",d:"1822 → 1859 · bataille d’Isly (1844)",c:[
+            {n:"Mohammed IV",r:"fils",d:"1859 → 1873",c:[
+              {n:"Moulay Hassan Ier",r:"fils",d:"1873 → 1894",c:[
+                {n:"Moulay Abdelaziz",r:"fils",d:"1894 → 1908"},
+                {n:"Moulay Abdelhafid",r:"fils",d:"1908 → 1912 · signe le traité de Fès"},
+                {n:"Moulay Youssef",r:"fils",d:"1912 → 1927",c:[
+                  {n:"Mohammed V",r:"fils",d:"1927 → 1961 · roi à partir de 1957",c:[
+                    {n:"Hassan II",r:"fils",d:"1961 → 1999",c:[
+                      {n:"Mohammed VI",r:"fils",d:"depuis 1999"}]}]}]}]}]}]}]}]}]}]}]};
+const TREE_PROPH={n:"Adam",c:[
+  {n:"Idris",r:"descendant, par Chith (Seth)",c:[
+    {n:"Nouh",r:"arrière-petit-fils, selon la tradition",c:[
+      {n:"Houd",r:"descendant",d:"envoyé au peuple de ’Ad"},
+      {n:"Salih",r:"descendant",d:"envoyé au peuple de Thamoud"},
+      {n:"Ibrahim",r:"descendant, par Sam (Sem)",c:[
+        {n:"Lout",r:"neveu"},
+        {n:"Ismaïl",r:"fils, mère Hajar",c:[{n:"Muhammad",r:"descendant, par ’Adnan et la tribu de Quraych"}]},
+        {n:"Chouaïb",r:"descendant, par Madyan, fils d’Ibrahim",d:"selon la tradition"},
+        {n:"Ishaq",r:"fils, mère Sara",c:[
+          {n:"Ayyoub",r:"descendant, par Esaü",d:"selon la tradition"},
+          {n:"Yaqoub",r:"fils",d:"surnommé Isra’il",c:[
+            {n:"Youssouf",r:"fils"},
+            {n:"Les prophètes d’Israël",g:1,d:"descendants des douze fils de Yaqoub",c:[
+              {n:"Moussa",r:"frère de Haroun"},{n:"Haroun",r:"frère aîné de Moussa"},
+              {n:"Dawoud",c:[{n:"Souleymane",r:"fils"}]},
+              {n:"Ilyas"},{n:"Al-Yasa",r:"disciple d’Ilyas"},{n:"Younous"},{n:"Dhou al-Kifl"},
+              {n:"Zakariya",c:[{n:"Yahya",r:"fils"}]},
+              {n:"Issa",r:"fils de Maryam, cousin de Yahya"}]}]}]}]}]}]}]};
+/* Carte des récits : [nom, lon, lat, position de l’étiquette, texte, prophètes] */
+const PMAP=[
+  ["Mont Djoudi",42.4,37.3,"l","L’arche s’y pose après le déluge (11:44). La tradition le situe au sud-est de la Turquie actuelle.",["Nouh"]],
+  ["Ninive",43.15,36.35,"r","Younous est envoyé à ses habitants, qui finissent par se repentir.",["Younous"]],
+  ["Babylonie",44.4,32.5,"r","Ibrahim y grandit selon la tradition, brise les idoles et sort indemne du feu. Le tombeau attribué à Dhou al-Kifl est tout proche.",["Ibrahim","Dhou al-Kifl"]],
+  ["Baalbek",36.2,34.0,"r","La tradition y place le peuple d’Ilyas, qui adorait l’idole Ba’l (37:125).",["Ilyas","Al-Yasa"]],
+  ["Hauran",36.4,32.7,"r","La tradition situe ici les épreuves d’Ayyoub.",["Ayyoub"]],
+  ["Terre sainte",35.2,31.8,"l","Hébron (al-Khalil), où Ibrahim est enterré selon la tradition ; Sodome près de la mer Morte ; Jérusalem, ville de Dawoud et Souleymane ; Bethléem et Nazareth.",["Ibrahim","Lout","Ishaq","Yaqoub","Dawoud","Souleymane","Zakariya","Yahya","Issa"]],
+  ["Égypte",31.2,30.0,"l","Youssouf y devient ministre et y fait venir sa famille. Plus tard, Moussa et Haroun affrontent Pharaon.",["Youssouf","Yaqoub","Moussa","Haroun"]],
+  ["Mont Sinaï",33.97,28.54,"l","Dieu parle à Moussa et lui donne la Tawrat.",["Moussa","Haroun"]],
+  ["Madyan",35.0,28.2,"r","Chouaïb y prêche. Moussa, en fuite, y travaille huit à dix ans et y épouse une de ses filles.",["Chouaïb","Moussa"]],
+  ["Al-Hijr",37.9,26.8,"r","Ancienne cité des Thamoud, aux tombeaux taillés dans la roche, aujourd’hui Hégra.",["Salih"]],
+  ["Médine",39.6,24.5,"r","Le Prophète s’y installe après l’Hégire (622) et y est enterré.",["Muhammad"]],
+  ["La Mecque",39.8,21.4,"r","Ibrahim et Ismaïl bâtissent la Kaaba ; Hajar trouve la source de Zamzam. Muhammad y naît vers 570.",["Ibrahim","Ismaïl","Muhammad"]],
+  ["Al-Ahqaf",48.8,16.2,"l","Les « dunes » du sud de l’Arabie, pays du peuple de ’Ad.",["Houd"]]
+];
+/* Années de début et de fin, pour la frise comparée */
+const SPANS={maroc:[[-300000,-800],[-800,700],[681,974],[1040,1465],[1415,1659],[1666,1912],[1912,1956],[1956,2026]],
+  islam:[[500,610],[570,632],[632,661],[661,750],[750,1258],[711,1492],[1055,1500],[1299,1924],[1798,2026]]};
+
 /* ====================== GLOSSAIRE ====================== */
 /* t : mot, f : formes reconnues dans les fiches, o : origine, d : définition, r : rubriques */
 const GLOSSARY=[
@@ -1386,11 +1553,18 @@ function cleanSub(x,n){
   if(x.cards&&typeof x.cards==="object")for(const k in x.cards){const v=x.cards[k];if(/^[a-z]\d+-\d+$/.test(k)&&Number.isInteger(v)&&v>=0&&v<=3)o.cards[k]=v;}
   return o;
 }
+function cleanDaily(x){
+  const o={days:[],best:0};if(!x||typeof x!=="object")return o;
+  if(Array.isArray(x.days))o.days=[...new Set(x.days.filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)))].sort().slice(-400);
+  if(Number.isInteger(x.best)&&x.best>=0)o.best=x.best;
+  return o;
+}
 function clean(r){
   r=r&&typeof r==="object"?r:{};
   const src=r.v===2&&r.s&&typeof r.s==="object"?r.s:{maroc:r};
   const o={v:2,updated:typeof r.updated==="number"?r.updated:0,s:{}};
   for(const k of SUBKEYS)o.s[k]=cleanSub(src[k],SUBJECTS[k].periods.length);
+  o.daily=cleanDaily(r.daily);
   return o;
 }
 function mergeMax(a,b){
@@ -1402,6 +1576,7 @@ function mergeMax(a,b){
     if(m.gbest<0)m.gbest=null;
     o.s[k]=m;
   }
+  o.daily={days:[...new Set([...a.daily.days,...b.daily.days])].sort().slice(-400),best:Math.max(a.daily.best,b.daily.best)};
   return o;
 }
 let store=clean(null);
@@ -1682,7 +1857,8 @@ function drawMap(){
 addEventListener("resize",()=>{if(!S.prophets)drawLabels();});
 
 /* ---------- Matières, onglets et frise ---------- */
-const VIEWS=[["periodes",""],["flashcards","Flashcards"],["quiz-general","Quiz général"],["frise-jeu","Jeu de la frise"],["themes","Thèmes"],["glossaire","Glossaire"],["resume","Résumé express"]];
+const VIEWS=[["periodes",""],["revision","Révision du jour"],["flashcards","Flashcards"],["quiz-general","Quiz général"],["frise-jeu","Jeu de la frise"],["themes","Thèmes"],["reperes",""],["comparee","Frise comparée",["maroc","islam"]],["glossaire","Glossaire"],["resume","Résumé express"]];
+const viewOk=(v,k)=>VIEWS.some(x=>x[0]===v&&(!x[2]||x[2].includes(k)));
 let view="periodes";
 const viewHash=(k,v)=>`#${k}-${v==="periodes"?"periode-"+(SUBJECTS[k].cur+1):v}`;
 const ICONS={
@@ -1703,7 +1879,7 @@ function drawSubjects(){
   }).join("");
 }
 function drawTabs(){
-  $("tabs").innerHTML=VIEWS.map(([k,l])=>`<a href="${viewHash(S.key,k)}" ${k===view?'aria-current="page"':""}>${k==="periodes"?(S.prophets?"Les prophètes":"Fiches"):l}</a>`).join("");
+  $("tabs").innerHTML=VIEWS.filter(v=>viewOk(v[0],S.key)).map(([k,l])=>`<a href="${viewHash(S.key,k)}" ${k===view?'aria-current="page"':""}>${k==="periodes"?(S.prophets?"Les prophètes":"Fiches"):k==="reperes"?REP[S.key].label:l}</a>`).join("");
 }
 function drawFrise(){
   const st=ST();
@@ -1941,7 +2117,7 @@ function drawFG(){
 /* ---------- Thèmes et résumé ---------- */
 function drawThemes(){
   $("themesList").innerHTML=S.themes.map(t=>`<div class="theme"><h3>${t.title}</h3><p class="ti">${t.intro}</p>
-    <ul class="tl">${t.items.map(([d,x,pi])=>`<li><b>${d}</b><span>${x}<br><a href="${href(pi)}">${PER[pi].short}</a></span></li>`).join("")}</ul></div>`).join("");
+    <ul class="tl">${t.items.map(([d,x,pi])=>`<li><b>${d}</b><span>${x}${pi==null?"":"<br>"}${pi==null?"":`<a href="${href(pi)}">${PER[pi].short}</a>`}</span></li>`).join("")}</ul></div>`).join("");
 }
 function drawResume(){
   $("resumeTitle").textContent=`${S.name} en résumé`;
@@ -1950,6 +2126,174 @@ function drawResume(){
   $("top10").innerHTML=S.top.items.map(([d,t,pi])=>`<li><a href="${href(pi)}"><b>${d}</b>${t}</a></li>`).join("");
   $("resumeList").innerHTML=PER.map((p,i)=>`<article><span class="num">${i+1}</span><div>
     <h3>${p.title}</h3><div class="dates">${p.dates}</div><p>${p.lead}</p><a href="${href(i)}">Lire la fiche</a></div></article>`).join("");
+}
+
+/* ---------- Révision du jour (les trois rubriques) ---------- */
+const dayStr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function streakOf(days){
+  const set=new Set(days), d=new Date();
+  if(!set.has(dayStr(d)))d.setDate(d.getDate()-1);
+  let n=0;while(set.has(dayStr(d))){n++;d.setDate(d.getDate()-1);}
+  return n;
+}
+let DR=null;
+function drNew(){
+  const all=[];
+  SUBKEYS.forEach(k=>cardsOf(SUBJECTS[k]).forEach(c=>all.push({k,c,b:Math.min(store.s[k].cards[c.id]||0,3)})));
+  const by=[1,0,2,3].map(b=>shuffle(all.filter(x=>x.b===b)));
+  DR={queue:shuffle(by.flat().slice(0,12)),flipped:false,seen:0,known:0,retry:new Set()};
+  drawDaily();
+}
+function drawDaily(){
+  if(!DR)return drNew();
+  const dl=store.daily, today=dayStr(new Date()), done=dl.days.includes(today), st=streakOf(dl.days);
+  const strip=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const s=dayStr(d);
+    strip.push(`<i class="${dl.days.includes(s)?"on":""} ${i===0?"today":""}" title="${d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}"></i>`);}
+  const cur=DR.queue[0];
+  const head=`<div class="streak">
+      <div><b>${st}</b><span>${st>1?"jours de suite":"jour de suite"}</span></div>
+      <div><b>${Math.max(dl.best,st)}</b><span>record</span></div>
+      <div class="days" aria-label="14 derniers jours">${strip.join("")}</div>
+      <p class="stat">${done?"Révision du jour faite.":"Pas encore de révision aujourd’hui."}</p>
+    </div>`;
+  let body;
+  if(cur){
+    const sub=SUBJECTS[cur.k];
+    body=`<div class="card"><div class="tag">${sub.short} · ${sub.periods[cur.c.pi].short}</div>
+      <div class="front">${cur.c.front}</div><div class="ask">${cur.c.ask}</div>
+      ${DR.flipped?`<div class="back">${cur.c.back}</div>`:""}</div>
+      <div class="cardbtns">${DR.flipped
+        ?`<button type="button" class="no" id="drNo">À revoir</button><button type="button" class="yes" id="drYes">Je savais</button>`
+        :`<button type="button" class="primary" id="drFlip">Afficher la réponse</button>`}</div>
+      <div class="boxes"><span>Reste <b>${DR.queue.length}</b></span><span>Sues du premier coup <b>${DR.known}/${DR.seen}</b></span></div>`;
+  }else{
+    body=`<div class="card"><div class="tag">Révision terminée</div><div class="front">${DR.known}/${DR.seen} réponses sues du premier coup</div>
+      <div class="ask">Reviens demain pour allonger ta série.</div></div>
+      <div class="cardbtns"><button type="button" id="drAgain">Refaire une série</button></div>`;
+  }
+  $("daily").innerHTML=head+body;
+  if($("drFlip"))$("drFlip").onclick=()=>{DR.flipped=true;drawDaily();$("drYes").focus();};
+  if($("drAgain"))$("drAgain").onclick=drNew;
+  const answer=known=>{
+    const it=DR.queue.shift(), cards=store.s[it.k].cards, b=cards[it.c.id]||0, first=!DR.retry.has(it.c.id+it.k);
+    if(first){DR.seen++;if(known)DR.known++;}
+    if(known)cards[it.c.id]=Math.min(b+(b===0?2:1),3);
+    else{cards[it.c.id]=1;DR.retry.add(it.c.id+it.k);DR.queue.splice(Math.min(3,DR.queue.length),0,it);}
+    if(!DR.queue.length&&!store.daily.days.includes(today)){
+      store.daily.days.push(today);store.daily.days=store.daily.days.sort().slice(-400);
+      store.daily.best=Math.max(store.daily.best,streakOf(store.daily.days));
+    }
+    save();drawProgress();DR.flipped=false;drawDaily();
+    const f=$("drFlip")||$("drAgain");if(f)f.focus();
+  };
+  if($("drYes"))$("drYes").onclick=()=>answer(true);
+  if($("drNo"))$("drNo").onclick=()=>answer(false);
+}
+
+/* ---------- Repères : arbres, dynasties, calendrier, carte des récits ---------- */
+const prophetHref=n=>{const p=PROPHETS.find(x=>x.name===n);return p?`#prophetes-periode-${p.ci+1}`:null;};
+function treeLi(node,linkFn){
+  const h=linkFn&&!node.g?linkFn(node.n):null;
+  const kids=node.c||[];
+  const sub=kids.length?`<ul class="${kids.length===1?"only":"multi"}">${kids.map(k=>treeLi(k,linkFn)).join("")}</ul>`:"";
+  return `<li class="${node.g?"grp":""}"><div class="tn">${node.r?`<span class="trel">${node.r}</span>`:""}<span class="tname">${h?`<a href="${h}">${node.n}</a>`:node.n}</span>${node.d?`<span class="tdate">${node.d}</span>`:""}</div>${sub}</li>`;
+}
+const treeHTML=(node,linkFn)=>`<ul class="tree">${treeLi(node,linkFn)}</ul>`;
+
+/* Calendrier hégirien tabulaire ; dates juliennes avant le 15 octobre 1582, grégoriennes ensuite */
+const HMONTHS=["mouharram","safar","rabi’ al-awwal","rabi’ ath-thani","joumada al-oula","joumada ath-thania","rajab","cha’ban","ramadan","chawwal","dhou al-qi’da","dhou al-hijja"];
+const GMONTHS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const H2JD=(y,m,d)=>d+Math.ceil(29.5*(m-1))+(y-1)*354+Math.floor((3+11*y)/30)+1948439.5-1;
+function JD2H(jd){jd=Math.floor(jd)+0.5;const y=Math.floor((30*(jd-1948439.5)+10646)/10631);
+  const m=Math.min(12,Math.ceil((jd-(29+H2JD(y,1,1)))/29.5)+1);return[y,m,jd-H2JD(y,m,1)+1];}
+function D2JD(y,m,d){const greg=y>1582||(y===1582&&(m>10||(m===10&&d>=15)));if(m<=2){y--;m+=12;}
+  const A=Math.floor(y/100),B=greg?2-A+Math.floor(A/4):0;return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;}
+function JD2D(jd){const Z=Math.floor(jd+0.5);let A=Z;if(Z>=2299161){const al=Math.floor((Z-1867216.25)/36524.25);A=Z+1+al-Math.floor(al/4);}
+  const B=A+1524,C=Math.floor((B-122.1)/365.25),D=Math.floor(365.25*C),E=Math.floor((B-D)/30.6001);
+  const m=E<14?E-1:E-13;return[m>2?C-4716:C-4715,m,B-D-Math.floor(30.6001*E)];}
+const fmtG=([y,m,d])=>`${d===1?"1er":d} ${GMONTHS[m-1]} ${y}`;
+function convG(G){
+  if(!(G>=622&&G<=2500))return "Choisis une année entre 622 et 2500.";
+  const a=JD2H(Math.max(D2JD(G,1,1),H2JD(1,1,1)))[0], b=JD2H(D2JD(G,12,31))[0];
+  const news=[];for(let h=a+1;h<=b;h++)news.push(`le 1er mouharram ${h} tombe le ${fmtG(JD2D(H2JD(h,1,1)))}`);
+  if(a===b)return `L’année ${G} correspond à l’an <b>${a}</b> de l’Hégire.`;
+  return `L’année ${G} correspond à la fin de l’an <b>${a}</b> et au début de l’an <b>${b}</b> de l’Hégire${b-a>1?` (l’an ${a+1} tient entièrement dedans)`:""} : ${news.join(" ; ")}.`;
+}
+function convH(H){
+  if(!(H>=1&&H<=1900))return "Choisis une année entre 1 et 1900.";
+  return `L’an ${H} de l’Hégire va du <b>${fmtG(JD2D(H2JD(H,1,1)))}</b> au <b>${fmtG(JD2D(H2JD(H+1,1,1)-1))}</b>.`;
+}
+function hijriToday(){
+  try{const p=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date());
+    const g=t=>parseInt(p.find(x=>x.type===t).value,10);const y=g("year"),m=g("month"),d=g("day");if(y>1300&&m>=1&&m<=12)return[y,m,d];}catch(e){}
+  const n=new Date();return JD2H(D2JD(n.getFullYear(),n.getMonth()+1,n.getDate()));
+}
+const REP={
+  maroc:{label:"Dynasties",title:"Les dynasties du Maroc",intro:"Sept dynasties se succèdent depuis la fin du VIIIe siècle. Les arbres montrent comment le pouvoir passe de père en fils, ou de frère en frère.",
+    draw(){return `<ol class="dyn">${DYNASTIES.map(([n,d,pi])=>`<li><a href="#maroc-periode-${pi+1}"><b>${n}</b><span>${d}</span></a></li>`).join("")}</ol>
+      <h3 class="vh3">Les Saadiens</h3><p class="note">Trois frères règnent l’un après l’autre. Deux d’entre eux meurent le même jour, à la bataille des Trois Rois.</p>${treeHTML(TREE_SAAD)}
+      <h3 class="vh3">Les Alaouites</h3><p class="note">Seuls figurent les souverains et les ancêtres qui les relient. Les cadres en pointillés sont des personnes qui n’ont pas régné.</p>${treeHTML(TREE_ALAOUI)}`;}},
+  islam:{label:"Calendrier hégirien",title:"Convertir une année",intro:"Le calendrier hégirien compte les années depuis 622, et chacune dure onze jours de moins que l’année solaire. Tape une année pour trouver sa correspondance.",
+    draw(){const t=hijriToday(), n=new Date().getFullYear();
+      return `<div class="panel conv">
+        <p class="todayh">Aujourd’hui, nous sommes le <b>${t[2]===1?"1er":t[2]} ${HMONTHS[t[1]-1]} ${t[0]}</b>.</p>
+        <div><label for="cvG">Année grégorienne</label><input id="cvG" type="number" inputmode="numeric" min="622" max="2500" value="${n}"><p class="out" id="cvGo" aria-live="polite"></p></div>
+        <div><label for="cvH">Année de l’Hégire</label><input id="cvH" type="number" inputmode="numeric" min="1" max="1900" value="${t[0]}"><p class="out" id="cvHo" aria-live="polite"></p></div>
+        <div class="chips" aria-label="Exemples">${[[622,"Hégire"],[711,"Tariq en Espagne"],[1258,"Chute de Bagdad"],[1453,"Constantinople"],[1492,"Chute de Grenade"],[1924,"Fin du califat"]].map(([y,l])=>`<button type="button" data-y="${y}">${y} · ${l}</button>`).join("")}</div>
+        <p class="note">Calcul rapide : année de l’Hégire ≈ (année grégorienne − 622) × 33 ÷ 32. Les dates sont calculées avec le calendrier hégirien arithmétique, à un ou deux jours près de l’observation de la lune. Avant 1582, elles sont données dans le calendrier julien, comme dans les livres d’histoire.</p></div>`;},
+    after(){const g=$("cvG"),h=$("cvH"),up=()=>{$("cvGo").innerHTML=convG(+g.value);$("cvHo").innerHTML=convH(+h.value);};
+      g.oninput=up;h.oninput=up;up();
+      document.querySelectorAll(".conv .chips button").forEach(b=>b.onclick=()=>{g.value=b.dataset.y;up();g.focus();});}},
+  prophetes:{label:"Arbre et carte",title:"Arbre et carte des prophètes",intro:"Les liens de parenté et les lieux des récits, selon la tradition musulmane. Beaucoup de ces liens viennent des commentaires et des récits des prophètes, pas du Coran lui-même.",
+    draw(){return `<h3 class="vh3">L’arbre des prophètes</h3><p class="note">Les flèches sautent souvent plusieurs générations : « descendant » signifie que la tradition le rattache à cette lignée.</p>${treeHTML(TREE_PROPH,prophetHref)}
+      <h3 class="vh3">La carte des récits</h3><div class="mapcard pmap"><svg id="pmap" role="img" aria-label="Carte des lieux associés aux prophètes"></svg><div class="poiinfo" id="pmInfo" aria-live="polite">Touche un lieu pour voir les prophètes qui y sont associés.</div></div>`;},
+    after(){drawPMap();}}
+};
+function drawPMap(sel){
+  const s=$("pmap");if(!s)return;
+  const PF=FRAMES.islam, PP=(lon,lat)=>[(lon-PF.lon0)*PF.K*PF.C,(PF.lat1-lat)*PF.K], pp=a=>a.map(p=>PP(p[0],p[1]).map(v=>v.toFixed(1)).join(",")).join(" ");
+  const [x0,y0]=PP(26,39.5),[x1,y1]=PP(52,12), W=x1-x0, H=y1-y0;
+  const u=W/(s.getBoundingClientRect().width||600), fs=12.5*u, r=4.5*u;
+  s.setAttribute("viewBox",`${x0} ${y0} ${W} ${H}`);s.style.aspectRatio=`${W}/${H}`;
+  const lab=(t,lon,lat,a,size,extra)=>{const[x,y]=PP(lon,lat);return `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${a}" fill="var(--muted)" font-style="italic" ${extra||""}>${t}</text>`;};
+  s.innerHTML=`<rect x="${x0-5}" y="${y0-5}" width="${W+10}" height="${H+10}" fill="var(--land)"/>
+    <g fill="var(--sea)" stroke="var(--coast)">${[IS_MED,IS_IND,IS_BLACK,IS_CASP].map(l=>`<polygon points="${pp(l)}" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join("")}</g>
+    <g font-family="var(--body)">${lab("Méditerranée",28.6,34.6,"middle",fs*.95)}${lab("Arabie",44.5,22.5,"middle",fs*1.05)}${lab("Golfe",50.3,27.6,"middle",fs*.85)}
+    ${PMAP.map(([n,lon,lat,pos],i)=>{const[x,y]=PP(lon,lat),on=i===sel,dx=pos==="l"?-r*1.7:r*1.7;
+      return `<g class="pp" tabindex="0" role="button" data-i="${i}" aria-label="${n}" aria-pressed="${on}" style="cursor:pointer">
+        <circle cx="${x}" cy="${y}" r="${r*2.6}" fill="transparent"/>
+        <circle cx="${x}" cy="${y}" r="${on?r*1.35:r}" fill="${on?"var(--accent)":"var(--surface)"}" stroke="var(--accent)" stroke-width="${2*u}"/>
+        <text x="${x+dx}" y="${y+fs*.35}" font-size="${fs}" font-weight="600" text-anchor="${pos==="l"?"end":"start"}" fill="var(--ink)" stroke="var(--surface)" stroke-width="${3*u}" paint-order="stroke" stroke-linejoin="round">${n}</text></g>`;}).join("")}</g>`;
+  s.querySelectorAll(".pp").forEach(g=>{const f=()=>{const i=+g.dataset.i;drawPMap(i);
+      const[n,, ,,t,ps]=PMAP[i];
+      $("pmInfo").innerHTML=`<b>${n}</b>${t}<br>${ps.map(p=>{const h=prophetHref(p);return h?`<a href="${h}">${p}</a>`:p;}).join(" · ")}`;
+      const ng=$("pmap").querySelector(`.pp[data-i="${i}"]`);if(ng)ng.focus();};
+    g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});
+}
+function drawReperes(){
+  const R=REP[S.key];
+  $("repTitle").textContent=R.title;$("repIntro").textContent=R.intro;
+  $("rep").innerHTML=R.draw();if(R.after)R.after();
+}
+
+/* ---------- Frise comparée Maroc / islam ---------- */
+function drawCompare(){
+  const Y0=500,Y1=2026,pad=24,
+    pxy=Math.max(.75,Math.min(1.1,(($("cmp").clientWidth||900)-2*pad)/(Y1-Y0))),
+    X=y=>pad+(Math.max(y,Y0)-Y0)*pxy, W=X(Y1)+pad, ROW=54;
+  let ticks="";for(let y=600;y<=2000;y+=100)ticks+=`<div class="tick" style="left:${X(y)}px"><span>${y}</span></div>`;
+  let top=40, lanes="";
+  ["maroc","islam"].forEach(k=>{
+    const sub=SUBJECTS[k], rows=[], items=[];
+    SPANS[k].forEach(([a,b],i)=>{if(b<=Y0)return;const p=sub.periods[i];
+      const x=X(a), w=Math.max(X(b)-x,4), lw=Math.max(p.short.length*7.6,p.dates.replace(/\s*\(.*\)/,"").length*6.4)+14, end=Math.max(x+w,x+lw);
+      let r=rows.findIndex(e=>e<=x-6);if(r<0){r=rows.length;rows.push(0);}rows[r]=end;
+      items.push(`<a class="cb" href="#${k}-periode-${i+1}" style="left:${x}px;top:${r*ROW+34}px"><span class="cbar" style="width:${w}px${a<Y0?";border-top-left-radius:0;border-bottom-left-radius:0":""}"></span><span class="ct">${p.short}</span><span class="cd">${p.dates.replace(/\s*\(.*\)/,"")}</span></a>`);});
+    const h=rows.length*ROW+40;
+    lanes+=`<div class="lane" style="--lc:var(--c-${k});top:${top}px;height:${h}px;width:${W}px"><div class="lh"><span class="si" aria-hidden="true">${ICONS[k]}</span>${sub.name}</div>${items.join("")}</div>`;
+    top+=h+12;
+  });
+  $("cmp").innerHTML=`<div class="cmpin" style="width:${W}px;height:${top+8}px">${ticks}${lanes}</div>`;
 }
 
 /* ---------- Recherche (toutes les matières) ---------- */
@@ -2113,7 +2457,7 @@ function route(scroll,hash){
   if(sk!==S.key){S.cur=current;S=SUBJECTS[sk];PER=S.periods;current=S.cur;}
   const pm=/^periode-(\d+)$/.exec(rest);
   if(pm){const i=+pm[1]-1;if(i>=0&&i<PER.length)current=i;view="periodes";}
-  else if(VIEWS.some(v=>v[0]===rest)&&rest!=="periodes")view=rest;
+  else if(viewOk(rest,sk)&&rest!=="periodes")view=rest;
   else view="periodes";
   S.cur=current;
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+view);
@@ -2135,6 +2479,9 @@ function route(scroll,hash){
     if(view==="quiz-general"){if(!S.gq)gqNew();else drawGQ();}
     if(view==="frise-jeu"){if(!S.fg)fgNew();else drawFG();}
     if(view==="themes")drawThemes();
+    if(view==="revision")drawDaily();
+    if(view==="reperes")drawReperes();
+    if(view==="comparee")drawCompare();
     if(view==="glossaire")drawGlossary();
     if(view==="resume")drawResume();
     if(scroll)scrollTo({top:0,behavior:"auto"});
@@ -2190,6 +2537,7 @@ function redrawAll(){
   drawProgress();
   if(view==="periodes"){drawFrise();drawFiche();drawQuiz();}
   if(view==="flashcards"&&S.fc)drawFC();
+  if(view==="revision")drawDaily();
 }
 route(false);
 setSync(SYNC.token?"saving":"local");
