@@ -523,7 +523,7 @@ dialog::backdrop{background:rgba(10,15,40,.45)}
 
     <section class="view" id="v-revision" hidden>
       <h2 class="vtitle">Révision du jour</h2>
-      <p class="intro">Douze cartes tirées des trois rubriques, en priorité celles que tu dois revoir. Termine une série chaque jour pour faire grandir ta série de jours.</p>
+      <p class="intro">Douze cartes tirées de toutes les rubriques, en priorité celles que tu dois revoir. Termine une série chaque jour pour faire grandir ta série de jours.</p>
       <div id="daily"></div>
     </section>
 
@@ -1993,6 +1993,187 @@ GLOSS_NEW.push(
   {t:"Choura",f:["choura"],r:["compagnons"],o:"De l’arabe, « consultation »",d:"Conseil chargé de délibérer ; celui de 644 désigne Othman."},
   {t:"Kharijites",f:["kharijites"],r:["compagnons","islam"],o:"De l’arabe, « ceux qui sortent »",d:"Partisans d’Ali qui le quittent après l’arbitrage de Siffin, en 657."});
 
+/* ====================== LE MAGHREB ====================== */
+const MAGHREB_PERIODS=[
+{
+  short:"Antiquité", title:"Carthage, la Numidie et Rome", dates:"814 av. J.-C. → 429",
+  lead:"Sur la côte de l’actuelle Tunisie, les Phéniciens fondent Carthage, qui devient une grande puissance méditerranéenne. Après sa chute face à Rome, toute l’Afrique du Nord devient une riche province romaine, avec des royaumes amazighs puissants à ses côtés.",
+  points:[
+    "Selon la tradition, des Phéniciens de Tyr fondent Carthage en 814 av. J.-C. La ville domine bientôt le commerce de la Méditerranée occidentale.",
+    "Lors des guerres puniques, Hannibal traverse les Alpes avec ses éléphants (218 av. J.-C.), mais Rome finit par raser Carthage en 146 av. J.-C.",
+    "À l’intérieur, les rois numides amazighs pèsent lourd : Massinissa s’allie à Rome, son petit-fils Jugurtha la combat jusqu’en 105 av. J.-C.",
+    "L’Afrique romaine devient le grenier à blé de Rome. Leptis Magna, ville natale de l’empereur Septime Sévère, se couvre de monuments.",
+    "Le christianisme s’y développe : saint Augustin, évêque d’Hippone (Annaba), y meurt en 430 pendant le siège des Vandales."
+  ],
+  world:"Fondation de Rome (753 av. J.-C.), conquêtes d’Alexandre le Grand (336–323 av. J.-C.), Juba II roi de Maurétanie à Volubilis.",
+  people:[["Hannibal","Général carthaginois qui envahit l’Italie en 218 av. J.-C."],["Massinissa","Roi numide, allié de Rome, mort en 148 av. J.-C."],["Jugurtha","Roi numide qui résiste à Rome, vaincu en 105 av. J.-C."],["Saint Augustin","Évêque d’Hippone (354–430), l’un des grands penseurs chrétiens."]],
+  keyDates:[["814 av. J.-C.","Fondation de Carthage selon la tradition",-814],["218 av. J.-C.","Hannibal franchit les Alpes",-218],["146 av. J.-C.","Rome détruit Carthage",-146],["105 av. J.-C.","Défaite de Jugurtha",-105],["430","Mort de saint Augustin à Hippone",430]],
+  map:{title:"L’Afrique antique", layers:[], routes:[], cities:[["Rome",12.5,41.9,"r"]],
+    pois:[["site","Carthage",10.32,36.85,"r","Fondée par les Phéniciens, détruite par Rome en 146 av. J.-C., puis rebâtie."],["site","Cirta (Constantine)",6.61,36.36,"b","Capitale des rois numides."],["site","Hippone (Annaba)",7.75,36.9,"t","Ville de saint Augustin."],["monument","Leptis Magna",14.29,32.64,"r","Grande ville romaine de Libye, patrie de Septime Sévère."]]},
+  quiz:[
+    {q:"Qui fonde Carthage selon la tradition ?",a:["Des Phéniciens de Tyr","Des Grecs d’Athènes","Des Romains","Des Amazighs numides"],e:"La tradition la date de 814 av. J.-C."},
+    {q:"Quel général carthaginois franchit les Alpes avec des éléphants ?",a:["Hannibal","Jugurtha","Massinissa","Hamilcar"],e:"Hamilcar est son père."},
+    {q:"Quand Rome détruit-elle Carthage ?",a:["146 av. J.-C.","814 av. J.-C.","44 av. J.-C.","430"],e:"À la fin de la troisième guerre punique."},
+    {q:"De quelle ville saint Augustin est-il l’évêque ?",a:["Hippone","Carthage","Cirta","Leptis Magna"],e:"Hippone est l’actuelle Annaba, en Algérie."}
+  ]
+},
+{
+  short:"Conquête arabe", title:"Vandales, Byzantins et conquête arabe", dates:"429 → 800",
+  lead:"Les Vandales, puis les Byzantins, contrôlent la côte. À partir du milieu du VIIe siècle, les armées arabes avancent depuis l’Égypte. Elles se heurtent à une forte résistance amazighe, avant que l’islam ne s’étende à tout le Maghreb.",
+  points:[
+    "Les Vandales passent d’Espagne en Afrique en 429 et prennent Carthage en 439. Les Byzantins les chassent en 533.",
+    "Okba ibn Nafi fonde Kairouan en 670 : la ville devient la base de la conquête et la capitale de l’Ifriqiya.",
+    "Les Amazighs résistent : le chef Koussayla tue Okba vers 683, puis la reine des Aurès, la Kahina, bat les Arabes avant d’être tuée vers 700.",
+    "Hassan ibn an-Nou’man prend Carthage en 698 et fonde Tunis tout près.",
+    "Beaucoup d’Amazighs adoptent l’islam, souvent sous une forme kharijite. En 776, les Rostémides fondent un État ibadite à Tahert."
+  ],
+  world:"Chute de l’Empire romain d’Occident (476), règne de Justinien à Byzance (527–565), conquête de l’Espagne (711).",
+  people:[["Genséric","Roi des Vandales, qui prend Carthage en 439."],["Okba ibn Nafi","Conquérant arabe, fondateur de Kairouan."],["Koussayla","Chef amazigh qui bat Okba vers 683."],["La Kahina","Reine amazighe des Aurès, de son nom Dihya, tuée vers 700."]],
+  keyDates:[["439","Les Vandales prennent Carthage",439],["533","Reconquête byzantine",533],["670","Fondation de Kairouan",670],["698","Prise de Carthage par les Arabes",698],["776","Les Rostémides à Tahert",776]],
+  map:{title:"La conquête de l’Ifriqiya", layers:[], routes:[], cities:[["Tunis",10.18,36.8,"t"],["Tripoli",13.19,32.89,"r"]],
+    pois:[["monument","Kairouan",10.1,35.68,"r","Fondée par Okba ibn Nafi en 670, capitale de l’Ifriqiya."],["site","Aurès",6.5,35.3,"b","Massif de la Kahina et de la résistance amazighe."],["site","Carthage",10.32,36.85,"r","Prise par les Vandales en 439, par les Byzantins en 533, par les Arabes en 698."],["site","Tahert",1.32,35.37,"b","Capitale des Rostémides ibadites, fondée en 776."]]},
+  quiz:[
+    {q:"Qui fonde Kairouan en 670 ?",a:["Okba ibn Nafi","Tariq ibn Ziyad","Hassan ibn an-Nou’man","Idris Ier"],e:"Kairouan devient la capitale de l’Ifriqiya."},
+    {q:"Qui est la Kahina ?",a:["Une reine amazighe des Aurès","Une reine de Carthage","Une épouse d’Okba","Une sainte chrétienne"],e:"De son nom Dihya, elle résiste aux armées arabes jusque vers 700."},
+    {q:"Quel peuple germanique prend Carthage en 439 ?",a:["Les Vandales","Les Wisigoths","Les Francs","Les Ostrogoths"],e:"Les Byzantins les chassent en 533."},
+    {q:"Quelle ville est fondée tout près de Carthage après 698 ?",a:["Tunis","Kairouan","Mahdia","Sousse"],e:"Hassan ibn an-Nou’man la développe à la place de Carthage."}
+  ]
+},
+{
+  short:"Aghlabides et Fatimides", title:"Aghlabides, Fatimides et Zirides", dates:"800 → 1050",
+  lead:"Depuis Kairouan, les émirs aghlabides gouvernent l’Ifriqiya au nom des Abbassides et conquièrent la Sicile. En 909, les Fatimides, des chiites ismaéliens, les renversent, fondent un califat rival puis partent pour l’Égypte.",
+  points:[
+    "En 800, le calife abbasside Haroun al-Rachid confie l’Ifriqiya à Ibrahim ibn al-Aghlab, dont la famille règne jusqu’en 909.",
+    "Les Aghlabides conquièrent la Sicile à partir de 827 et rebâtissent la Grande Mosquée de Kairouan (836).",
+    "Appuyés par les Amazighs Kutama, les Fatimides prennent le pouvoir en 909. Leur chef se proclame calife et fonde Mahdia en 916.",
+    "En 973, les Fatimides s’installent au Caire, qu’ils ont fondé. Ils laissent l’Ifriqiya à leurs vassaux amazighs, les Zirides.",
+    "Vers 1048, les Zirides rompent avec Le Caire. En représailles, les Fatimides lâchent vers le Maghreb les tribus arabes des Banou Hilal."
+  ],
+  world:"Couronnement de Charlemagne (800), fondation de Fès (789–809), califat de Cordoue (929).",
+  people:[["Ibrahim ibn al-Aghlab","Fondateur de la dynastie aghlabide en 800."],["Ubayd Allah al-Mahdi","Premier calife fatimide, fondateur de Mahdia."],["Al-Mu’izz","Calife fatimide qui s’installe au Caire en 973."],["Al-Mu’izz ibn Badis","Émir ziride qui rompt avec Le Caire vers 1048."]],
+  keyDates:[["800","Les Aghlabides en Ifriqiya",800],["827","Début de la conquête de la Sicile",827],["909","Les Fatimides prennent le pouvoir",909],["973","Les Fatimides partent pour Le Caire",973],["≈ 1048","Rupture des Zirides avec Le Caire",1048]],
+  map:{title:"L’Ifriqiya et la Sicile", layers:[], routes:[], cities:[["Tunis",10.18,36.8,"t"],["Le Caire",31.24,30.04,"l"]],
+    pois:[["monument","Kairouan",10.1,35.68,"l","Capitale aghlabide ; sa Grande Mosquée est rebâtie en 836."],["site","Mahdia",11.06,35.5,"r","Capitale fondée par les Fatimides en 916."],["site","Palerme",13.36,38.12,"r","Capitale de la Sicile musulmane, prise en 831."]]},
+  quiz:[
+    {q:"Quelle île les Aghlabides conquièrent-ils à partir de 827 ?",a:["La Sicile","La Sardaigne","Malte","La Crète"],e:"La Sicile reste musulmane jusqu’à la conquête normande, au XIe siècle."},
+    {q:"Quelle est la branche religieuse des Fatimides ?",a:["Chiites ismaéliens","Sunnites malikites","Kharijites ibadites","Sunnites hanafites"],e:"Ils se disent descendants de Fatima, fille du Prophète."},
+    {q:"Quelle ville les Fatimides fondent-ils en Ifriqiya ?",a:["Mahdia","Kairouan","Tunis","Tahert"],e:"Elle est fondée en 916 sur une presqu’île."},
+    {q:"Où les Fatimides s’installent-ils en 973 ?",a:["Au Caire","À Bagdad","À Damas","À Cordoue"],e:"Ils ont fondé la ville en 969."}
+  ]
+},
+{
+  short:"Hafsides et Zianides", title:"Hafsides, Zianides et grandes villes", dates:"1050 → 1550",
+  lead:"Après l’arrivée des Banou Hilal, puis l’unification almohade, le Maghreb se partage entre trois royaumes : les Hafsides à Tunis, les Zianides à Tlemcen et les Mérinides à Fès. C’est l’époque d’Ibn Khaldoun.",
+  points:[
+    "Les Banou Hilal pillent Kairouan en 1057. Leur arrivée accélère l’arabisation des campagnes.",
+    "Les Almohades, partis du Maroc, unifient tout le Maghreb vers 1160, jusqu’à Tripoli.",
+    "Après eux, les Hafsides règnent à Tunis (1229–1574) et les Zianides à Tlemcen (1235–1554).",
+    "Les ports sont actifs : à Béjaïa, vers 1200, le jeune Italien Fibonacci découvre les chiffres arabes. En 1270, le roi de France Louis IX meurt devant Tunis.",
+    "Ibn Khaldoun, né à Tunis en 1332, écrit en 1377 la Muqaddima, réflexion sur l’essor et la chute des dynasties."
+  ],
+  world:"Croisades (1096–1291), chute de Bagdad (1258), peste noire (1347–1352), chute de Grenade (1492).",
+  people:[["Abou Zakariya","Fondateur de la dynastie hafside en 1229."],["Yaghmoracen","Fondateur du royaume zianide de Tlemcen."],["Ibn Khaldoun","Historien et penseur né à Tunis en 1332."],["Fibonacci","Mathématicien italien formé à Béjaïa."]],
+  keyDates:[["1057","Les Banou Hilal pillent Kairouan",1057],["≈ 1160","Les Almohades unifient le Maghreb",1160],["1229","Début des Hafsides à Tunis",1229],["1270","Louis IX meurt devant Tunis",1270],["1377","Ibn Khaldoun écrit la Muqaddima",1377]],
+  map:{title:"Trois royaumes", layers:[], routes:[], cities:[["Fès",-5.0,34.03,"l"],["Kairouan",10.1,35.68,"b"]],
+    pois:[["site","Tunis",10.18,36.8,"r","Capitale hafside, ville natale d’Ibn Khaldoun."],["monument","Tlemcen",-1.32,34.88,"b","Capitale zianide, aux belles mosquées."],["site","Béjaïa",5.08,36.75,"t","Grand port, où Fibonacci apprend les chiffres arabes."]]},
+  quiz:[
+    {q:"Quelle dynastie règne à Tunis de 1229 à 1574 ?",a:["Les Hafsides","Les Zianides","Les Aghlabides","Les Mérinides"],e:"Les Zianides règnent à Tlemcen, les Mérinides à Fès."},
+    {q:"Qui écrit la Muqaddima en 1377 ?",a:["Ibn Khaldoun","Ibn Battuta","Ibn Rochd","Al-Idrisi"],e:"Il y explique l’essor et le déclin des dynasties."},
+    {q:"Quel roi de France meurt devant Tunis en 1270 ?",a:["Louis IX","Philippe Auguste","François Ier","Louis XIV"],e:"Il meurt pendant la huitième croisade."},
+    {q:"Qui pille Kairouan en 1057 ?",a:["Les Banou Hilal","Les Normands","Les Almohades","Les Ottomans"],e:"Des tribus arabes envoyées par les Fatimides."}
+  ]
+},
+{
+  short:"Régences ottomanes", title:"Les régences ottomanes", dates:"1516 → 1830",
+  lead:"Au XVIe siècle, Alger, Tunis et Tripoli passent sous la protection ottomane. Ces « régences » deviennent presque indépendantes et vivent en partie de la course en Méditerranée. Plus au sud, les émirats maures se partagent la future Mauritanie.",
+  points:[
+    "Les frères Barberousse prennent Alger à partir de 1516. Khayr ad-Din la place sous la protection du sultan ottoman.",
+    "Les Ottomans prennent Tripoli en 1551 et Tunis en 1574.",
+    "Alger est dirigée par des deys élus par la milice, Tunis par la dynastie husseinite (à partir de 1705), Tripoli par les Karamanli (à partir de 1711).",
+    "La course, la capture de navires et de captifs, enrichit les ports. Les États-Unis font deux guerres contre Tripoli et Alger (1801–1805 et 1815).",
+    "Dans le Sahara, des émirats maures (Trarza, Adrar) dominent la région. Chinguetti est une ville de savants et de bibliothèques."
+  ],
+  world:"Soliman le Magnifique (1520–1566), bataille des Trois Rois au Maroc (1578), Révolution française (1789).",
+  people:[["Khayr ad-Din Barberousse","Corsaire devenu grand amiral ottoman, maître d’Alger."],["Hussein ben Ali","Fondateur de la dynastie husseinite de Tunis en 1705."],["Ahmed Karamanli","Fondateur de la dynastie de Tripoli en 1711."],["Hussein Dey","Dernier dey d’Alger, chassé par la France en 1830."]],
+  keyDates:[["1516","Les Barberousse prennent Alger",1516],["1551","Les Ottomans prennent Tripoli",1551],["1574","Les Ottomans prennent Tunis",1574],["1705","Début des Husseinites à Tunis",1705],["1801","Guerre entre les États-Unis et Tripoli",1801]],
+  map:{title:"Les régences", layers:[], routes:[], cities:[["Istanbul",28.98,41.01,"r"]],
+    pois:[["site","Alger",3.06,36.75,"t","Capitale de la régence, gouvernée par des deys."],["site","Tunis",10.18,36.8,"r","Régence ottomane à partir de 1574, sous les beys husseinites dès 1705."],["site","Tripoli",13.19,32.89,"b","Régence ottomane à partir de 1551."],["monument","Chinguetti",-12.36,20.46,"r","Ville caravanière de Mauritanie, célèbre pour ses manuscrits."]]},
+  quiz:[
+    {q:"Qui place Alger sous la protection ottomane ?",a:["Khayr ad-Din Barberousse","Soliman","Hussein Dey","Abd el-Kader"],e:"Avec son frère Arouj, il prend Alger à partir de 1516."},
+    {q:"Comment s’appelle le chef de la régence d’Alger ?",a:["Le dey","Le bey","Le sultan","Le pacha de Tunis"],e:"À Tunis, on parle du bey."},
+    {q:"Quelle ville de Mauritanie est célèbre pour ses manuscrits ?",a:["Chinguetti","Nouakchott","Tombouctou","Tahert"],e:"Tombouctou, aussi célèbre, se trouve au Mali."},
+    {q:"Quel pays fait la guerre à Tripoli de 1801 à 1805 ?",a:["Les États-Unis","La France","L’Espagne","La Russie"],e:"Les Américains refusent de payer le tribut exigé pour leurs navires."}
+  ]
+},
+{
+  short:"Colonisation", title:"La colonisation", dates:"1830 → 1951",
+  lead:"La France prend Alger en 1830 et en fait une colonie de peuplement. Elle impose son protectorat à la Tunisie en 1881, puis occupe la Mauritanie ; l’Italie conquiert la Libye en 1911. Partout, la résistance est longue.",
+  points:[
+    "Le 5 juillet 1830, l’armée française prend Alger. L’émir Abd el-Kader lui résiste pendant quinze ans, avant de se rendre en 1847.",
+    "L’Algérie est déclarée partie du territoire français en 1848. Des colons européens s’y installent sur les meilleures terres.",
+    "Par le traité du Bardo (1881), la Tunisie devient un protectorat français. La Mauritanie devient une colonie de l’Afrique-Occidentale française en 1920.",
+    "L’Italie envahit la Libye en 1911. Omar al-Mokhtar mène la résistance en Cyrénaïque jusqu’à sa pendaison en 1931.",
+    "Le 8 mai 1945, des manifestations à Sétif et à Guelma sont réprimées dans le sang : des milliers d’Algériens sont tués."
+  ],
+  world:"Protectorat français au Maroc (1912), Première et Seconde Guerres mondiales, fin de l’Empire ottoman (1923).",
+  people:[["Abd el-Kader","Émir qui résiste à la France de 1832 à 1847, puis s’exile à Damas."],["Omar al-Mokhtar","Chef de la résistance libyenne, « le lion du désert », pendu en 1931."],["Messali Hadj","Pionnier du nationalisme algérien."],["Habib Bourguiba","Fondateur du Néo-Destour tunisien en 1934."]],
+  keyDates:[["1830","Prise d’Alger par la France",1830],["1847","Reddition d’Abd el-Kader",1847],["1881","Protectorat français sur la Tunisie",1881],["1911","L’Italie envahit la Libye",1911],["1945","Massacres de Sétif et Guelma",1945]],
+  map:{title:"Le Maghreb colonisé", layers:[], routes:[], cities:[["Tunis",10.18,36.8,"r"],["Tripoli",13.19,32.89,"b"]],
+    pois:[["site","Alger",3.06,36.75,"t","Prise par la France le 5 juillet 1830."],["site","Mascara",0.14,35.4,"b","Base d’Abd el-Kader au début de sa résistance."],["battle","Sétif",5.41,36.19,"b","Répression sanglante du 8 mai 1945."],["site","Cyrénaïque",20.07,32.12,"r","Région d’Omar al-Mokhtar, autour de Benghazi."]]},
+  quiz:[
+    {q:"Quand la France prend-elle Alger ?",a:["1830","1881","1912","1847"],e:"Le 5 juillet 1830."},
+    {q:"Qui mène la résistance à la conquête française de 1832 à 1847 ?",a:["L’émir Abd el-Kader","Omar al-Mokhtar","Hussein Dey","Messali Hadj"],e:"Il finit sa vie à Damas, où il protège des chrétiens en 1860."},
+    {q:"Quel pays colonise la Libye à partir de 1911 ?",a:["L’Italie","La France","Le Royaume-Uni","L’Espagne"],e:"Omar al-Mokhtar lui résiste pendant vingt ans."},
+    {q:"Quel traité fait de la Tunisie un protectorat en 1881 ?",a:["Le traité du Bardo","Le traité de Fès","Le traité de Tafna","Le traité de Sèvres"],e:"Le traité de Fès concerne le Maroc, en 1912."}
+  ]
+},
+{
+  short:"Indépendances", title:"Les indépendances", dates:"1951 → aujourd’hui",
+  lead:"La Libye devient indépendante en 1951, la Tunisie en 1956, la Mauritanie en 1960. L’Algérie l’obtient en 1962 après huit ans de guerre. Depuis, les quatre pays suivent des chemins différents, jusqu’aux révoltes de 2011.",
+  points:[
+    "La Libye devient un royaume indépendant le 24 décembre 1951. En 1969, Mouammar Kadhafi renverse le roi Idris.",
+    "La Tunisie est indépendante le 20 mars 1956. Habib Bourguiba proclame la République en 1957 et donne aux femmes un statut parmi les plus avancés du monde arabe.",
+    "La guerre d’Algérie commence le 1er novembre 1954. L’Algérie est indépendante le 5 juillet 1962 ; des centaines de milliers de personnes ont été tuées.",
+    "La Mauritanie devient indépendante le 28 novembre 1960. En 1989, les cinq pays du Maghreb créent l’Union du Maghreb arabe à Marrakech.",
+    "En décembre 2010, l’immolation de Mohamed Bouazizi à Sidi Bouzid déclenche la révolution tunisienne, puis les printemps arabes ; Kadhafi tombe en 2011."
+  ],
+  world:"Indépendance du Maroc (1956), crise de Suez (1956), fin de la guerre froide (1989–1991).",
+  people:[["Habib Bourguiba","Premier président de la Tunisie (1957–1987)."],["Ahmed Ben Bella","Premier président de l’Algérie indépendante."],["Mokhtar Ould Daddah","Premier président de la Mauritanie."],["Mouammar Kadhafi","Dirigeant de la Libye de 1969 à 2011."]],
+  keyDates:[["1951","Indépendance de la Libye",1951],["1954","Début de la guerre d’Algérie",1954],["1956","Indépendance de la Tunisie",1956],["1960","Indépendance de la Mauritanie",1960],["1962","Indépendance de l’Algérie",1962],["2011","Révolution tunisienne, chute de Kadhafi",2011]],
+  map:{title:"Le Maghreb indépendant", layers:[], routes:[], cities:[["Alger",3.06,36.75,"t"],["Tunis",10.18,36.8,"r"],["Tripoli",13.19,32.89,"b"]],
+    pois:[["site","Nouakchott",-15.98,18.08,"r","Capitale de la Mauritanie, fondée en 1958."],["site","Marrakech",-7.99,31.63,"r","Création de l’Union du Maghreb arabe en 1989."],["site","Sidi Bouzid",9.48,35.04,"b","Point de départ de la révolution tunisienne, en décembre 2010."]]},
+  quiz:[
+    {q:"Quel pays du Maghreb devient indépendant le premier ?",a:["La Libye, en 1951","La Tunisie, en 1956","L’Algérie, en 1962","La Mauritanie, en 1960"],e:"Le Maroc et la Tunisie suivent en 1956."},
+    {q:"Quand l’Algérie devient-elle indépendante ?",a:["Le 5 juillet 1962","Le 1er novembre 1954","Le 20 mars 1956","Le 8 mai 1945"],e:"Exactement 132 ans après la prise d’Alger."},
+    {q:"Qui est le premier président de la Tunisie ?",a:["Habib Bourguiba","Ahmed Ben Bella","Mokhtar Ould Daddah","Ben Ali"],e:"Il proclame la République en 1957."},
+    {q:"Où commence la révolution tunisienne de 2010 ?",a:["À Sidi Bouzid","À Tunis","À Sfax","À Kairouan"],e:"Après l’immolation du vendeur Mohamed Bouazizi."}
+  ]
+}
+];
+const MAGHREB_THEMES=[
+  {title:"Grandes figures", intro:"De Carthage aux indépendances, quelques personnages qui ont marqué l’histoire du Maghreb.",
+   items:[["IIIe s. av. J.-C. · Hannibal","Le général carthaginois qui fit trembler Rome.",0],["IIe s. av. J.-C. · Massinissa","Roi qui unifie la Numidie.",0],["IVe–Ve s. · Saint Augustin","Évêque d’Hippone et grand penseur chrétien.",0],["VIIe s. · La Kahina","Reine amazighe qui résiste aux armées arabes.",1],["XIVe s. · Ibn Khaldoun","Historien né à Tunis, auteur de la Muqaddima.",3],["XIXe s. · Abd el-Kader","Émir résistant, puis humaniste en exil.",5],["XXe s. · Omar al-Mokhtar","« Le lion du désert », héros de la résistance libyenne.",5],["XXe s. · Habib Bourguiba","Père de l’indépendance tunisienne.",6]]},
+  {title:"Patrimoine mondial", intro:"Quelques sites du Maghreb inscrits au patrimoine mondial de l’UNESCO.",
+   items:[["Tunisie","Site de Carthage, médina de Tunis, Kairouan, amphithéâtre d’El Jem.",0],["Algérie","Timgad, Djemila, Casbah d’Alger, vallée du M’zab.",0],["Libye","Leptis Magna, Sabratha, Cyrène, Ghadamès.",0],["Mauritanie","Anciens ksour de Chinguetti, Ouadane, Tichitt et Oualata.",4]]},
+  {title:"Langues et peuples", intro:"Un Maghreb aux identités multiples, amazighe, arabe, africaine et méditerranéenne.",
+   items:[["Tamazight","Langue amazighe, parlée en Kabylie, dans les Aurès, au M’zab, à Djerba ou dans le Nefoussa ; langue officielle en Algérie depuis 2016.",0],["Darija","L’arabe dialectal maghrébin, mêlé d’amazigh, de français, d’espagnol et d’italien.",3],["Hassaniya","L’arabe des Maures de Mauritanie.",4],["Ibadites","Musulmans d’une branche issue du kharidjisme, présents au M’zab et à Djerba.",1],["Touaregs","Peuple amazigh du Sahara, qui écrit en tifinagh.",0],["Juifs de Djerba","L’une des plus anciennes communautés juives du monde, autour de la synagogue de la Ghriba.",0]]}
+];
+const MAGHREB_TOP=[["814 av. J.-C.","Fondation de Carthage",0],["146 av. J.-C.","Rome détruit Carthage",0],["670","Fondation de Kairouan",1],["909","Les Fatimides prennent le pouvoir",2],["1229","Début des Hafsides à Tunis",3],["1516","Les Barberousse à Alger",4],["1830","Prise d’Alger par la France",5],["1881","Protectorat sur la Tunisie",5],["1962","Indépendance de l’Algérie",6],["2011","Révolution tunisienne",6]];
+MORE.maghreb=[["Livre","Histoire de l’Afrique du Nord","Charles-André Julien, Payot","Un classique, de Carthage à la conquête arabe puis jusqu’en 1830.",null],
+  ["Livre","Histoire de l’Algérie coloniale (1830–1954)","Benjamin Stora, La Découverte (Repères)","Court et clair sur la colonisation.",5],
+  ["Roman","Salammbô","Gustave Flaubert, 1862","Un roman historique dans la Carthage des guerres puniques.",0],
+  ["Film","Le Lion du désert","Moustapha Akkad, 1981","La résistance d’Omar al-Mokhtar en Libye.",5],
+  ["Film","La Bataille d’Alger","Gillo Pontecorvo, 1966","La guerre d’indépendance dans la Casbah d’Alger.",6]];
+SPANS.maghreb=[[-814,429],[429,800],[800,1050],[1050,1550],[1516,1830],[1830,1951],[1951,2026]];
+EXTRA_SUBS.push(["maghreb",MAGHREB_PERIODS]);
+GLOSS_NEW.push(
+  {t:"Ifriqiya",f:["Ifriqiya"],r:["maghreb","islam"],o:"De l’arabe, d’après le latin Africa",d:"Nom arabe de l’actuelle Tunisie, avec l’est de l’Algérie et l’ouest de la Libye."},
+  {t:"Régence",f:["régence","régences"],r:["maghreb"],d:"Province ottomane du Maghreb (Alger, Tunis, Tripoli), presque indépendante du sultan."},
+  {t:"Dey",f:["dey","deys"],r:["maghreb"],d:"Chef de la régence d’Alger, élu par la milice turque."},
+  {t:"Bey",f:["bey","beys"],r:["maghreb","ottoman"],d:"Titre turc de gouverneur ou de prince ; à Tunis, celui du souverain."},
+  {t:"Ibadite",f:["ibadite","ibadites","Ibadites"],r:["maghreb"],d:"Musulman d’une branche modérée issue du kharidjisme, présente au M’zab, à Djerba et à Oman."},
+  {t:"Course",f:["la course"],r:["maghreb","andalus"],d:"Guerre maritime autorisée par un État : les corsaires capturent navires et captifs ennemis."});
+
 /*+DATA*/
 /* ====================== GLOSSAIRE ====================== */
 /* t : mot, f : formes reconnues dans les fiches, o : origine, d : définition, r : rubriques */
@@ -2118,6 +2299,10 @@ const SUBJECTS={
   compagnons:{key:"compagnons",name:"Les compagnons",short:"Les compagnons",unit:"Période",unitPl:"périodes",periods:COMPAGNONS_PERIODS,themes:COMPAGNONS_THEMES,
     top:{title:"Les 10 dates à connaître",items:COMPAGNONS_TOP},frame:"islam",defaultLayer:{},
     sub:"Cinq périodes, des premiers croyants à Karbala.",tag:"Les compagnons du Prophète"}
+,
+  maghreb:{key:"maghreb",name:"Le Maghreb",short:"Le Maghreb",unit:"Période",unitPl:"périodes",periods:MAGHREB_PERIODS,themes:MAGHREB_THEMES,
+    top:{title:"Les 10 dates à connaître",items:MAGHREB_TOP},frame:"islam",defaultLayer:{},
+    sub:"Sept périodes, de Carthage aux indépendances (Algérie, Tunisie, Libye, Mauritanie).",tag:"De Carthage à aujourd’hui"}
   /*+SUBJECTS*/
 };
 const SUBKEYS=Object.keys(SUBJECTS);
@@ -2470,6 +2655,7 @@ function drawSubjects(){
     return `<a class="subj" style="--c:var(--c-${k})" href="${viewHash(k,view)}" ${k===S.key?'aria-current="page"':""}>
       <span class="si" aria-hidden="true">${ICONS[k]}</span><span class="sn">${sub.name}</span><span class="sc" aria-label="${r} ${sub.unitPl} lues sur ${n}">${r}/${n}</span></a>`;
   }).join("");
+  const ac=$("subjects").querySelector("[aria-current]");if(ac){const box=$("subjects");if(box.scrollWidth>box.clientWidth)box.scrollLeft=ac.offsetLeft-box.offsetLeft-12;}
 }
 function drawTabs(){
   $("tabs").innerHTML=VIEWS.filter(v=>viewOk(v[0],S.key)).map(([k,l])=>`<a href="${viewHash(S.key,k)}" ${k===view?'aria-current="page"':""}>${k==="periodes"?(S.prophets?"Les prophètes":"Fiches"):k==="reperes"?REP[S.key].label:l}</a>`).join("");
