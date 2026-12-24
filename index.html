@@ -1697,6 +1697,166 @@ GLOSS_NEW.push(
   {t:"Mozarabe",f:["Mozarabes","mozarabe"],r:["andalus"],d:"Chrétien arabisé vivant en terre d’islam, en al-Andalus."},
   {t:"Reconquista",f:["Reconquista"],r:["andalus"],o:"Mot espagnol, « reconquête »",d:"Nom donné en Espagne à la conquête progressive d’al-Andalus par les royaumes chrétiens, de 722 à 1492."});
 
+/* ====================== EMPIRE OTTOMAN ====================== */
+const OTTOMAN_PERIODS=[
+{
+  short:"Les débuts", title:"D’une principauté à un empire", dates:"1299 → 1402",
+  lead:"Vers 1300, Osman, chef d’une petite principauté turque d’Anatolie, s’attaque aux terres byzantines. En un siècle, ses descendants passent en Europe et dominent les Balkans, avant d’être brisés par Tamerlan.",
+  points:[
+    "Vers 1299, Osman Ier dirige un petit beylik du nord-ouest de l’Anatolie, autour de Söğüt. Son nom donne celui de la dynastie : Osmanlı, les Ottomans.",
+    "Son fils Orhan prend Bursa en 1326 et en fait sa capitale, puis prend pied en Europe à Gallipoli en 1354.",
+    "Murad Ier installe la capitale à Andrinople (Edirne) et crée le corps des janissaires. Il meurt à la bataille de Kosovo, en 1389, que les Ottomans gagnent.",
+    "Bayezid Ier, surnommé « la Foudre », écrase une croisade à Nicopolis en 1396.",
+    "En 1402, Tamerlan le bat et le capture à Ankara. L’empire manque de disparaître dans la guerre entre ses fils."
+  ],
+  world:"Guerre de Cent Ans en France, peste noire (1347–1352), fondation de la dynastie Ming en Chine (1368).",
+  people:[["Osman Ier","Fondateur de la dynastie, mort vers 1324."],["Orhan","Fils d’Osman, conquérant de Bursa."],["Murad Ier","Sultan qui conquiert les Balkans et meurt à Kosovo en 1389."],["Bayezid Ier","« La Foudre », vaincu et capturé par Tamerlan en 1402."]],
+  keyDates:[["≈ 1299","Osman Ier à la tête de son beylik",1299],["1326","Prise de Bursa",1326],["1354","Les Ottomans passent en Europe à Gallipoli",1354],["1389","Bataille de Kosovo",1389],["1402","Défaite d’Ankara face à Tamerlan",1402]],
+  map:{title:"Les premiers Ottomans", layers:[], routes:[], cities:[["Constantinople",28.98,41.01,"r"],["Edirne",26.56,41.68,"l"]],
+    pois:[["site","Söğüt",30.18,40.02,"r","Berceau de la principauté d’Osman."],["site","Bursa",29.06,40.19,"b","Première capitale ottomane, prise en 1326 ; on y trouve les tombeaux d’Osman et d’Orhan."],
+          ["battle","Kosovo",21.1,42.7,"l","Victoire ottomane en 1389, où meurt Murad Ier."],["battle","Nicopolis",24.9,43.7,"t","Bayezid Ier écrase une croisade en 1396."],["battle","Ankara",32.85,39.93,"r","Tamerlan bat et capture Bayezid Ier en 1402."]]},
+  quiz:[
+    {q:"D’où vient le nom « Ottoman » ?",a:["Du fondateur, Osman","D’une ville d’Anatolie","D’un mot turc signifiant « empire »","Du nom d’une tribu mongole"],e:"Osman se dit Othman en arabe ; ses descendants sont les Osmanlı."},
+    {q:"Quelle ville devient la première capitale ottomane en 1326 ?",a:["Bursa","Constantinople","Konya","Ankara"],e:"Orhan la prend en 1326. La capitale passe ensuite à Edirne, puis à Istanbul."},
+    {q:"Qui bat et capture le sultan Bayezid Ier en 1402 ?",a:["Tamerlan","Gengis Khan","Les croisés","Les Mamelouks"],e:"La défaite d’Ankara ouvre dix ans de guerre entre ses fils."},
+    {q:"Quel corps d’infanterie d’élite les Ottomans créent-ils au XIVe siècle ?",a:["Les janissaires","Les mamelouks","Les spahis","Les sipahis du roi"],e:"Ils restent la force principale de l’armée jusqu’en 1826."}
+  ]
+},
+{
+  short:"Constantinople", title:"La prise de Constantinople", dates:"1402 → 1512",
+  lead:"Les Ottomans se relèvent vite. En 1453, le jeune sultan Mehmed II prend Constantinople, mettant fin à l’Empire byzantin. La ville, rebaptisée Istanbul dans l’usage, devient la capitale d’un empire à cheval sur l’Europe et l’Asie.",
+  points:[
+    "Mehmed Ier réunifie l’empire en 1413. Son fils Murad II bat une nouvelle croisade à Varna en 1444.",
+    "Le 29 mai 1453, après un siège de près de deux mois, Mehmed II, 21 ans, prend Constantinople grâce à d’énormes canons. Il gagne le surnom de Fatih, « le Conquérant ».",
+    "Sainte-Sophie devient une mosquée. Le sultan fait bâtir le palais de Topkapı et repeuple la ville avec des musulmans, des chrétiens et des juifs.",
+    "Il conquiert la Serbie, la Bosnie, Trébizonde (1461) et fait de la Crimée un État vassal.",
+    "En 1492, son fils Bayezid II accueille les Juifs chassés d’Espagne, qui s’installent à Istanbul et à Salonique."
+  ],
+  world:"Imprimerie de Gutenberg (≈ 1450), fin de la guerre de Cent Ans (1453), chute de Grenade et voyage de Colomb (1492).",
+  people:[["Mehmed II","« Le Conquérant », sultan de 1451 à 1481, vainqueur de Constantinople."],["Constantin XI","Dernier empereur byzantin, mort en défendant la ville en 1453."],["Murad II","Sultan vainqueur à Varna en 1444."],["Bayezid II","Sultan de 1481 à 1512, qui accueille les Juifs d’Espagne."]],
+  keyDates:[["1413","Mehmed Ier réunifie l’empire",1413],["1444","Bataille de Varna",1444],["1453","Prise de Constantinople",1453],["1461","Prise de Trébizonde",1461],["1492","Accueil des Juifs chassés d’Espagne",1492]],
+  map:{title:"L’empire de Mehmed II", layers:[], routes:[], cities:[["Edirne",26.56,41.68,"l"],["Bursa",29.06,40.19,"b"],["Salonique",22.94,40.64,"l"]],
+    pois:[["site","Constantinople",28.98,41.01,"r","Prise le 29 mai 1453 ; Sainte-Sophie devient une mosquée."],["battle","Varna",27.9,43.2,"r","Murad II bat une croisade en 1444."],["site","Trébizonde",39.72,41.0,"r","Dernier État grec, conquis en 1461."]]},
+  quiz:[
+    {q:"Quand Constantinople est-elle prise par les Ottomans ?",a:["1453","1402","1492","1529"],e:"Le 29 mai 1453, ce qui marque la fin de l’Empire byzantin."},
+    {q:"Quel surnom porte Mehmed II ?",a:["Le Conquérant","Le Magnifique","La Foudre","Le Terrible"],e:"Fatih en turc. Le Magnifique, c’est Soliman ; la Foudre, Bayezid Ier."},
+    {q:"Que devient Sainte-Sophie après 1453 ?",a:["Une mosquée","Un palais","Une caserne","Une bibliothèque"],e:"Elle devient un musée en 1934, puis de nouveau une mosquée en 2020."},
+    {q:"Quel sultan accueille les Juifs chassés d’Espagne en 1492 ?",a:["Bayezid II","Mehmed II","Soliman","Selim Ier"],e:"Beaucoup s’installent à Istanbul et à Salonique."}
+  ]
+},
+{
+  short:"Selim et Soliman", title:"Selim Ier et Soliman le Magnifique", dates:"1512 → 1566",
+  lead:"En un demi-siècle, l’empire double de taille. Selim Ier conquiert le Proche-Orient et l’Égypte, puis Soliman pousse jusqu’aux portes de Vienne. Istanbul devient la capitale du monde sunnite.",
+  points:[
+    "Selim Ier bat les Safavides d’Iran à Tchaldiran en 1514, puis détruit le sultanat mamelouk : Damas en 1516, Le Caire en 1517. Les Ottomans contrôlent désormais La Mecque et Médine.",
+    "Soliman (1520–1566) prend Belgrade (1521) et Rhodes (1522), puis écrase la Hongrie à Mohács en 1526.",
+    "En 1529, il assiège Vienne, sans succès. Il s’allie au roi de France François Ier contre les Habsbourg.",
+    "En mer, l’amiral Barberousse domine la Méditerranée ; Alger devient ottomane.",
+    "Les Turcs appellent Soliman Kanuni, « le Législateur ». Son architecte Sinan bâtit la mosquée Süleymaniye (1550–1557)."
+  ],
+  world:"Réforme de Luther (1517), conquête de l’empire aztèque par Cortés (1519–1521), Charles Quint empereur (1519).",
+  people:[["Selim Ier","« Le Terrible », conquérant de l’Égypte en 1517."],["Soliman le Magnifique","Sultan de 1520 à 1566, à l’apogée de l’empire."],["Hürrem (Roxelane)","Épouse de Soliman, très influente à la cour."],["Barberousse","Khayr ad-Din, corsaire devenu grand amiral ottoman."],["Sinan","Architecte de Soliman, auteur de centaines d’édifices."]],
+  keyDates:[["1514","Victoire de Tchaldiran sur les Safavides",1514],["1517","Conquête de l’Égypte mamelouke",1517],["1526","Bataille de Mohács",1526],["1529","Premier siège de Vienne",1529],["1557","Achèvement de la mosquée Süleymaniye",1557]],
+  map:{title:"L’empire de Soliman", layers:[], routes:[], cities:[["Damas",36.29,33.51,"r"],["Bagdad",44.36,33.31,"r"],["La Mecque",39.83,21.42,"r"]],
+    pois:[["monument","Süleymaniye",28.96,41.02,"r","La grande mosquée de Soliman à Istanbul, œuvre de Sinan (1557)."],["battle","Tchaldiran",44.0,39.1,"r","Victoire de Selim Ier sur les Safavides en 1514."],
+          ["site","Le Caire",31.24,30.04,"l","Conquis en 1517 : fin du sultanat mamelouk."],["battle","Mohács",18.68,45.99,"r","Victoire décisive sur la Hongrie en 1526."],["site","Vienne",16.37,48.21,"l","Assiégée sans succès en 1529."],["site","Alger",3.06,36.75,"b","Barberousse la place sous la protection du sultan."]]},
+  quiz:[
+    {q:"Quel sultan conquiert l’Égypte en 1517 ?",a:["Selim Ier","Soliman","Mehmed II","Murad IV"],e:"Il met fin au sultanat mamelouk et prend le contrôle des villes saintes."},
+    {q:"Comment les Turcs surnomment-ils Soliman ?",a:["Kanuni, « le Législateur »","Fatih, « le Conquérant »","Yavuz, « le Terrible »","Yıldırım, « la Foudre »"],e:"En Europe, on l’appelle le Magnifique."},
+    {q:"Quelle ville Soliman assiège-t-il sans succès en 1529 ?",a:["Vienne","Rome","Venise","Belgrade"],e:"Belgrade, elle, est prise en 1521."},
+    {q:"Avec quel roi chrétien Soliman s’allie-t-il ?",a:["François Ier","Charles Quint","Henri VIII","Philippe II"],e:"Ils ont un ennemi commun : les Habsbourg."}
+  ]
+},
+{
+  short:"Apogée et limites", title:"Un empire qui ne grandit plus", dates:"1566 → 1699",
+  lead:"Après Soliman, l’empire reste immense et puissant, mais il ne s’étend presque plus. Lépante, puis l’échec devant Vienne en 1683, montrent ses limites. En 1699, il perd pour la première fois de grands territoires.",
+  points:[
+    "En 1571, la flotte ottomane est détruite à Lépante par la Sainte Ligue, mais elle est reconstruite en un an et Chypre reste ottomane.",
+    "Le pouvoir passe souvent aux mains des mères des sultans (les valide sultan) et des grands vizirs. Les Européens parlent du « sultanat des femmes ».",
+    "Le sultan Ahmed Ier fait bâtir la Mosquée bleue (1609–1616). Murad IV reprend Bagdad aux Safavides en 1638.",
+    "La famille de grands vizirs Köprülü redresse l’État à partir de 1656 et prend la Crète (1669).",
+    "En 1683, le second siège de Vienne échoue face aux armées de Jean III Sobieski. Par le traité de Karlowitz (1699), l’empire cède la Hongrie."
+  ],
+  world:"Règne de Louis XIV (1643–1715), Ahmed al-Mansour au Maroc (1578–1603), Moulay Ismaïl (1672–1727).",
+  people:[["Kösem Sultan","Mère de deux sultans, l’une des femmes les plus puissantes de l’empire."],["Ahmed Ier","Sultan qui fait bâtir la Mosquée bleue."],["Köprülü Mehmed Pacha","Grand vizir qui redresse l’État à partir de 1656."],["Kara Mustafa","Grand vizir qui échoue devant Vienne en 1683."]],
+  keyDates:[["1571","Défaite navale de Lépante",1571],["1616","Achèvement de la Mosquée bleue",1616],["1638","Murad IV reprend Bagdad",1638],["1683","Échec du second siège de Vienne",1683],["1699","Traité de Karlowitz",1699]],
+  map:{title:"L’empire au XVIIe siècle", layers:[], routes:[], cities:[["Istanbul",28.98,41.01,"r"],["Bagdad",44.36,33.31,"r"],["Le Caire",31.24,30.04,"l"]],
+    pois:[["battle","Lépante",21.3,38.37,"l","Défaite navale ottomane face à la Sainte Ligue en 1571."],["site","Candie (Crète)",25.13,35.34,"b","Prise en 1669 après plus de vingt ans de siège."],["battle","Vienne",16.37,48.21,"l","Second siège, brisé par Jean III Sobieski en 1683."],["site","Karlowitz",19.93,45.2,"r","Traité de 1699 : l’empire cède la Hongrie."]]},
+  quiz:[
+    {q:"Quelle bataille navale les Ottomans perdent-ils en 1571 ?",a:["Lépante","Preveza","Navarin","Aboukir"],e:"À Preveza (1538), Barberousse avait au contraire gagné."},
+    {q:"Que signifie « valide sultan » ?",a:["La mère du sultan régnant","La première épouse du sultan","Le chef des janissaires","Le grand vizir"],e:"Certaines, comme Kösem, gouvernent de fait."},
+    {q:"Qui brise le second siège de Vienne en 1683 ?",a:["Jean III Sobieski","Charles Quint","Louis XIV","Pierre le Grand"],e:"Le roi de Pologne mène l’armée de secours."},
+    {q:"Que perd l’empire au traité de Karlowitz en 1699 ?",a:["La Hongrie","L’Égypte","La Crète","La Grèce"],e:"C’est sa première grande perte de territoire."}
+  ]
+},
+{
+  short:"Les réformes", title:"Le temps des réformes", dates:"1699 → 1878",
+  lead:"Face à la Russie et à l’Europe industrielle, l’empire recule. Ses sultans lancent de grandes réformes pour moderniser l’armée et l’État, les Tanzimat, jusqu’à une première constitution en 1876.",
+  points:[
+    "Au traité de Küçük Kaynarca (1774), après une guerre perdue contre la Russie, le sultan doit renoncer à la Crimée.",
+    "Napoléon débarque en Égypte en 1798. Peu après, Méhémet Ali, gouverneur ottoman, y devient un souverain presque indépendant.",
+    "Mahmoud II détruit les janissaires en 1826 et crée une armée moderne. La Grèce devient indépendante en 1830.",
+    "Avec l’édit de Gülhane (1839), les Tanzimat proclament l’égalité de tous les sujets, quelle que soit leur religion.",
+    "En 1876, une constitution et un parlement sont établis, mais le sultan Abdülhamid II les suspend dès 1878."
+  ],
+  world:"Révolution française (1789), conquête d’Alger par la France (1830), bataille d’Isly au Maroc (1844).",
+  people:[["Selim III","Sultan réformateur (1789–1807), renversé par les janissaires."],["Mahmoud II","Sultan qui supprime les janissaires en 1826."],["Méhémet Ali","Gouverneur de l’Égypte de 1805 à 1848, fondateur de l’Égypte moderne."],["Midhat Pacha","Grand vizir, père de la constitution de 1876."]],
+  keyDates:[["1774","Traité de Küçük Kaynarca",1774],["1798","Napoléon en Égypte",1798],["1826","Suppression des janissaires",1826],["1839","Début des Tanzimat",1839],["1876","Première constitution ottomane",1876]],
+  map:{title:"Un empire qui recule", layers:[], routes:[], cities:[["Istanbul",28.98,41.01,"r"],["Athènes",23.73,37.98,"l"],["Alger",3.06,36.75,"b"]],
+    pois:[["site","Crimée",34.1,45.0,"r","Perdue au profit de la Russie après 1774."],["site","Le Caire",31.24,30.04,"l","L’Égypte de Méhémet Ali devient presque indépendante."],["battle","Navarin",21.67,36.92,"l","En 1827, une flotte européenne détruit la flotte ottomane et égyptienne."],["battle","Sébastopol",33.52,44.6,"b","Siège de la guerre de Crimée (1854–1855), où la France et le Royaume-Uni aident l’empire contre la Russie."]]},
+  quiz:[
+    {q:"Que sont les Tanzimat ?",a:["Les grandes réformes lancées en 1839","Des soldats d’élite","Une dynastie d’Égypte","Un traité avec la Russie"],e:"Le mot signifie « réorganisations »."},
+    {q:"Quel sultan supprime les janissaires en 1826 ?",a:["Mahmoud II","Selim III","Abdülhamid II","Soliman"],e:"Selim III avait essayé avant lui, et avait été renversé."},
+    {q:"Qui gouverne l’Égypte en quasi-indépendance au début du XIXe siècle ?",a:["Méhémet Ali","Napoléon","Midhat Pacha","Mustafa Kemal"],e:"Ses descendants règnent jusqu’en 1952."},
+    {q:"Quel pays devient indépendant de l’empire en 1830 ?",a:["La Grèce","La Hongrie","L’Égypte","La Tunisie"],e:"Après une guerre commencée en 1821."}
+  ]
+},
+{
+  short:"La fin de l’empire", title:"La fin de l’empire", dates:"1878 → 1923",
+  lead:"Abdülhamid II gouverne seul pendant trente ans, puis les Jeunes-Turcs prennent le pouvoir. Allié de l’Allemagne pendant la Première Guerre mondiale, l’empire est vaincu et démembré. En 1923, Mustafa Kemal proclame la République de Turquie.",
+  points:[
+    "Abdülhamid II (1876–1909) s’appuie sur son titre de calife et fait construire le chemin de fer du Hedjaz, qui atteint Médine en 1908.",
+    "En 1908, les Jeunes-Turcs imposent le retour de la constitution, puis écartent le sultan. Les guerres balkaniques (1912–1913) font perdre presque toute l’Europe.",
+    "Entré en guerre aux côtés de l’Allemagne en 1914, l’empire repousse les Alliés aux Dardanelles en 1915. La même année, le génocide des Arméniens fait, selon les estimations, entre 600 000 et 1,5 million de morts.",
+    "En 1916, la révolte arabe, soutenue par les Britanniques, chasse les Ottomans d’Arabie. Le traité de Sèvres (1920) découpe l’empire.",
+    "Mustafa Kemal mène une guerre d’indépendance, abolit le sultanat en 1922 et proclame la République de Turquie le 29 octobre 1923. Le califat est aboli en 1924."
+  ],
+  world:"Protectorat français en Tunisie (1881) puis au Maroc (1912), Première Guerre mondiale (1914–1918), accords Sykes-Picot (1916).",
+  people:[["Abdülhamid II","Dernier grand sultan, de 1876 à 1909."],["Enver Pacha","Chef jeune-turc qui engage l’empire dans la guerre."],["Chérif Hussein","Chérif de La Mecque qui lance la révolte arabe en 1916."],["Mustafa Kemal Atatürk","Vainqueur des Dardanelles et fondateur de la Turquie moderne."]],
+  keyDates:[["1908","Révolution des Jeunes-Turcs",1908],["1914","Entrée en guerre aux côtés de l’Allemagne",1914],["1915","Bataille des Dardanelles et génocide des Arméniens",1915],["1916","Révolte arabe",1916],["1923","Proclamation de la République de Turquie",1923]],
+  map:{title:"La fin de l’empire", layers:[], routes:[], cities:[["Istanbul",28.98,41.01,"r"],["Damas",36.29,33.51,"r"],["Bagdad",44.36,33.31,"r"]],
+    pois:[["battle","Gallipoli",26.4,40.2,"l","Les Alliés échouent à forcer les Dardanelles en 1915."],["site","Médine",39.6,24.47,"r","Terminus du chemin de fer du Hedjaz (1908), défendue jusqu’en 1919."],["site","Ankara",32.85,39.93,"r","Capitale de Mustafa Kemal, puis de la République en 1923."]]},
+  quiz:[
+    {q:"Qui proclame la République de Turquie en 1923 ?",a:["Mustafa Kemal","Abdülhamid II","Enver Pacha","Midhat Pacha"],e:"On l’appelle Atatürk, « père des Turcs », à partir de 1934."},
+    {q:"Avec quel pays l’empire s’allie-t-il en 1914 ?",a:["L’Allemagne","La France","Le Royaume-Uni","La Russie"],e:"La défaite de 1918 entraîne son démembrement."},
+    {q:"Qui lance la révolte arabe en 1916 ?",a:["Le chérif Hussein de La Mecque","Méhémet Ali","Abd el-Kader","Le roi Fayçal d’Irak"],e:"Son fils Fayçal la dirige sur le terrain, avec l’appui britannique."},
+    {q:"Quand le califat est-il aboli ?",a:["1924","1923","1918","1908"],e:"Un an après la proclamation de la République."}
+  ]
+}
+];
+const OTTOMAN_THEMES=[
+  {title:"Comment fonctionne l’empire", intro:"Un État très organisé, où le sultan s’appuie sur des serviteurs formés à la cour plutôt que sur une noblesse héréditaire.",
+   items:[["Le sultan","Souverain absolu ; après 1517, les sultans se disent aussi califes.",2],["Le grand vizir","Chef du gouvernement, qui préside le divan, le conseil des ministres.",3],["Le devchirmé","Le prélèvement de garçons chrétiens des Balkans, convertis et formés pour l’armée ou l’administration.",0],["Les janissaires","Infanterie d’élite issue du devchirmé, supprimée en 1826.",4],["Les millets","Les communautés religieuses (grecque orthodoxe, arménienne, juive) gèrent leurs propres affaires.",1],["Le harem","Le quartier privé du palais ; la mère du sultan, la valide sultan, y joue un rôle politique.",3],["Les capitulations","Privilèges accordés aux marchands européens, d’abord aux Français en 1536.",2]]},
+  {title:"Les Ottomans et le Maghreb", intro:"Alger, Tunis et Tripoli deviennent ottomanes au XVIe siècle. Le Maroc est le seul pays du Maghreb à rester indépendant.",
+   items:[["1516–1529","Les frères Barberousse prennent Alger, qui se place sous la protection du sultan.",2],["1551","Prise de Tripoli.",2],["1574","Prise de Tunis aux Espagnols.",3],["XVIe s.","Les Saadiens du Maroc résistent aux Ottomans, tout en s’alliant parfois à eux.",3],["XVIIe–XVIIIe s.","Alger, Tunis et Tripoli sont gouvernées par des deys et des beys presque indépendants.",4],["1830–1911","La France prend Alger (1830) puis la Tunisie (1881), l’Italie prend la Libye (1911).",5]]},
+  {title:"Les grands monuments", intro:"De Bursa à Istanbul, l’architecture ottomane culmine avec les mosquées à grande coupole de Sinan.",
+   items:[["≈ 1420 · Mosquée verte","Bursa, décorée de céramiques turquoise.",1],["1459 · Topkapı","Palais des sultans à Istanbul pendant près de quatre siècles.",1],["1557 · Süleymaniye","La mosquée de Soliman, à Istanbul, par Sinan.",2],["1575 · Selimiye","À Edirne, le chef-d’œuvre de Sinan selon lui-même.",3],["1616 · Mosquée bleue","Mosquée du sultan Ahmed, face à Sainte-Sophie.",3],["1856 · Dolmabahçe","Palais de style européen, au bord du Bosphore.",4]]}
+];
+const OTTOMAN_TOP=[["≈ 1299","Osman Ier fonde la dynastie",0],["1402","Défaite d’Ankara face à Tamerlan",0],["1453","Prise de Constantinople",1],["1517","Conquête de l’Égypte",2],["1526","Bataille de Mohács",2],["1529","Premier siège de Vienne",2],["1571","Défaite de Lépante",3],["1683","Échec du second siège de Vienne",3],["1839","Début des Tanzimat",4],["1923","Fin de l’empire, République de Turquie",5]];
+MORE.ottoman=[["Livre","Histoire de l’Empire ottoman","Robert Mantran (dir.), Fayard, 1989","La référence en français, des origines à 1923.",null],
+  ["Livre","Soliman le Magnifique","André Clot, Fayard, 1983","Une biographie vivante du sultan et de son temps.",2],
+  ["Roman","Mon nom est Rouge","Orhan Pamuk, 1998","Une enquête chez les peintres miniaturistes d’Istanbul, en 1591.",3],
+  ["Série","Rise of Empires: Ottoman","Netflix, 2020","Docu-fiction sur le siège de Constantinople en 1453.",1]];
+SPANS.ottoman=[[1299,1402],[1402,1512],[1512,1566],[1566,1699],[1699,1878],[1878,1923]];
+EXTRA_SUBS.push(["ottoman",OTTOMAN_PERIODS]);
+GLOSS_NEW.push(
+  {t:"Janissaire",f:["janissaire","janissaires"],r:["ottoman"],o:"Du turc yeniçeri, « nouvelle troupe »",d:"Soldat de l’infanterie d’élite ottomane, recruté par le devchirmé. Le corps est supprimé en 1826."},
+  {t:"Devchirmé",f:["devchirmé"],r:["ottoman"],o:"Du turc devşirme, « ramassage »",d:"Prélèvement de garçons chrétiens des Balkans, convertis et formés pour servir le sultan."},
+  {t:"Grand vizir",f:["grand vizir","grands vizirs"],r:["ottoman"],d:"Chef du gouvernement ottoman, premier ministre du sultan."},
+  {t:"Tanzimat",f:["Tanzimat"],r:["ottoman"],o:"Du turc, « réorganisations »",d:"Grandes réformes de l’Empire ottoman, de 1839 à 1876."},
+  {t:"Beylik",f:["beylik"],r:["ottoman"],d:"Principauté turque d’Anatolie gouvernée par un bey, comme celle d’Osman."},
+  {t:"Millet",f:["millets"],r:["ottoman"],d:"Communauté religieuse reconnue dans l’Empire ottoman, qui gère ses propres affaires."});
+
 /*+DATA*/
 /* ====================== GLOSSAIRE ====================== */
 /* t : mot, f : formes reconnues dans les fiches, o : origine, d : définition, r : rubriques */
@@ -1814,6 +1974,10 @@ const SUBJECTS={
   andalus:{key:"andalus",name:"Al-Andalus",short:"Al-Andalus",unit:"Période",unitPl:"périodes",periods:ANDALUS_PERIODS,themes:ANDALUS_THEMES,
     top:{title:"Les 10 dates à connaître",items:ANDALUS_TOP},frame:"maroc",defaultLayer:{},
     sub:"Sept périodes, de la conquête de 711 à l’expulsion des Morisques.",tag:"De 711 à 1609"}
+,
+  ottoman:{key:"ottoman",name:"L’Empire ottoman",short:"L’Empire ottoman",unit:"Période",unitPl:"périodes",periods:OTTOMAN_PERIODS,themes:OTTOMAN_THEMES,
+    top:{title:"Les 10 dates à connaître",items:OTTOMAN_TOP},frame:"islam",defaultLayer:{},
+    sub:"Six périodes, d’Osman Ier à la République de Turquie.",tag:"De 1299 à 1923"}
   /*+SUBJECTS*/
 };
 const SUBKEYS=Object.keys(SUBJECTS);
@@ -2042,7 +2206,7 @@ function targetBox(p,li){
   if(!all.length)return[0,0,F.W,F.H];
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   all.forEach(q=>{const[x,y]=P(q[0],q[1]);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);});
-  x0-=F.pad;y0-=F.pad;x1+=F.pad;y1+=F.pad;
+  x0-=F.pad*1.8;y0-=F.pad;x1+=F.pad*1.8;y1+=F.pad;
   const r=F.W/F.H;
   let w=Math.max(x1-x0,F.minW),h=Math.max(y1-y0,F.minW/r);
   if(w/h>r)h=w/r;else w=h*r;
