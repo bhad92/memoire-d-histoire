@@ -1857,6 +1857,142 @@ GLOSS_NEW.push(
   {t:"Beylik",f:["beylik"],r:["ottoman"],d:"Principauté turque d’Anatolie gouvernée par un bey, comme celle d’Osman."},
   {t:"Millet",f:["millets"],r:["ottoman"],d:"Communauté religieuse reconnue dans l’Empire ottoman, qui gère ses propres affaires."});
 
+/* ====================== LES COMPAGNONS ====================== */
+const COMPAGNONS_PERIODS=[
+{
+  short:"Premiers croyants", title:"Les premiers croyants de La Mecque", dates:"610 → 622",
+  lead:"Les compagnons (sahaba) sont celles et ceux qui ont connu le Prophète et cru en son message. Les tout premiers sont des proches, des esclaves et des jeunes gens de La Mecque, souvent persécutés pour leur foi.",
+  points:[
+    "Khadija, l’épouse du Prophète, est la première à croire en lui. Viennent ensuite son jeune cousin Ali, son fils adoptif Zayd ibn Haritha et son ami Abou Bakr.",
+    "Les plus faibles sont persécutés : l’esclave Bilal est torturé sous le soleil, et Soumayya, mère d’Ammar, est tuée. La tradition voit en elle la première martyre de l’islam.",
+    "Vers 615, un groupe de croyants, dont Ja’far ibn Abi Talib et Othman, se réfugie en Abyssinie, auprès d’un roi chrétien, le Négus.",
+    "La conversion d’Omar et de Hamza, l’oncle du Prophète, renforce la petite communauté.",
+    "En 619, « l’année de la tristesse », Khadija et l’oncle protecteur Abou Talib meurent."
+  ],
+  world:"Guerre entre Byzance et la Perse sassanide (602–628). En Chine, la dynastie Tang est fondée en 618.",
+  people:[["Khadija","Première épouse du Prophète et première croyante, morte en 619."],["Abou Bakr","Ami fidèle du Prophète, riche marchand qui rachète des esclaves persécutés."],["Bilal","Esclave abyssin affranchi par Abou Bakr, futur premier muezzin."],["Ja’far ibn Abi Talib","Cousin du Prophète, porte-parole des réfugiés en Abyssinie."]],
+  keyDates:[["610","Première révélation ; Khadija croit la première",610],["≈ 615","Émigration en Abyssinie",615],["≈ 616","Conversion d’Omar et de Hamza",616],["619","Mort de Khadija et d’Abou Talib",619]],
+  map:{title:"De La Mecque à l’Abyssinie", layers:[], routes:[], cities:[["Médine",39.61,24.47,"r"]],
+    pois:[["site","La Mecque",39.83,21.42,"r","Ville natale du Prophète et des premiers croyants."],["site","Taïf",40.42,21.27,"b","Le Prophète y cherche en vain des appuis en 619."],["site","Aksoum (Abyssinie)",38.72,14.13,"r","Capitale du Négus, qui protège les réfugiés musulmans vers 615."]]},
+  quiz:[
+    {q:"Qui est la première personne à croire au message du Prophète ?",a:["Khadija","Abou Bakr","Ali","Omar"],e:"Son épouse Khadija le soutient dès la première révélation."},
+    {q:"Où se réfugient des croyants vers 615 ?",a:["En Abyssinie","À Médine","En Syrie","Au Yémen"],e:"Le Négus, roi chrétien d’Abyssinie, les protège."},
+    {q:"Qui est Bilal ?",a:["Un esclave affranchi, futur premier muezzin","Un oncle du Prophète","Un roi d’Abyssinie","Un chef de Médine"],e:"Abou Bakr le rachète pour mettre fin à ses tortures."},
+    {q:"Que s’est-il passé en 619, « l’année de la tristesse » ?",a:["La mort de Khadija et d’Abou Talib","L’Hégire","La bataille de Badr","La conquête de La Mecque"],e:"Le Prophète perd son épouse et son protecteur."}
+  ]
+},
+{
+  short:"À Médine", title:"Les compagnons à Médine", dates:"622 → 632",
+  lead:"À Médine, la communauté réunit les émigrés de La Mecque, les Mouhajiroun, et les habitants de Médine qui les accueillent, les Ansar. Ensemble, ils défendent la ville puis reviennent en vainqueurs à La Mecque.",
+  points:[
+    "Lors de l’Hégire, Abou Bakr accompagne le Prophète ; ils se cachent trois jours dans la grotte de Thawr. Sa fille Asma leur apporte des vivres.",
+    "Le Prophète associe chaque émigré à un Ansari comme à un frère : c’est la fraternisation.",
+    "À Badr (624), Hamza et Ali se distinguent. À Ouhoud (625), Hamza est tué, et Noussayba bint Ka’b défend le Prophète les armes à la main.",
+    "En 627, sur le conseil du Persan Salman, les musulmans creusent un fossé (khandaq) autour de Médine, qui arrête l’armée mecquoise.",
+    "Khalid ibn al-Walid et Amr ibn al-As rejoignent l’islam en 629. La Mecque se rend en 630 ; le Prophète meurt à Médine en 632, dans la chambre d’Aïcha."
+  ],
+  world:"L’empereur byzantin Héraclius bat les Perses et rapporte la Vraie Croix à Jérusalem (630).",
+  people:[["Hamza","Oncle du Prophète, « le lion de Dieu », tué à Ouhoud en 625."],["Salman al-Farisi","Persan converti, qui propose de creuser le fossé de Médine."],["Aïcha","Fille d’Abou Bakr et épouse du Prophète, grande transmettrice de hadiths."],["Khalid ibn al-Walid","Chef de guerre mecquois rallié en 629, surnommé « l’Épée de Dieu »."]],
+  keyDates:[["622","Hégire du Prophète et d’Abou Bakr",622],["624","Bataille de Badr",624],["625","Bataille d’Ouhoud, mort de Hamza",625],["627","Bataille du Fossé",627],["630","Retour à La Mecque",630]],
+  map:{title:"Médine et ses batailles", layers:[], routes:[], cities:[["La Mecque",39.83,21.42,"r"]],
+    pois:[["site","Médine",39.61,24.47,"r","Yathrib, qui accueille les émigrés en 622. Ouhoud et le Fossé sont tout proches."],["battle","Badr",38.77,23.73,"l","Première grande victoire des musulmans en 624."],["battle","Khaybar",39.29,25.7,"r","Oasis prise en 628 ; Ali s’y illustre selon la tradition."]]},
+  quiz:[
+    {q:"Comment appelle-t-on les habitants de Médine qui accueillent les émigrés ?",a:["Les Ansar","Les Mouhajiroun","Les Qouraych","Les Kharijites"],e:"Ansar signifie « les soutiens ». Les émigrés de La Mecque sont les Mouhajiroun."},
+    {q:"Qui accompagne le Prophète lors de l’Hégire ?",a:["Abou Bakr","Omar","Ali","Bilal"],e:"Ali, lui, reste à La Mecque pour rendre les dépôts confiés au Prophète."},
+    {q:"Qui a l’idée de creuser un fossé autour de Médine en 627 ?",a:["Salman al-Farisi","Khalid ibn al-Walid","Hamza","Amr ibn al-As"],e:"Une technique connue en Perse, son pays d’origine."},
+    {q:"Quel oncle du Prophète est tué à Ouhoud ?",a:["Hamza","Abou Talib","Abbas","Abou Lahab"],e:"On le surnomme « le lion de Dieu »."}
+  ]
+},
+{
+  short:"Abou Bakr et Omar", title:"Les califats d’Abou Bakr et d’Omar", dates:"632 → 644",
+  lead:"À la mort du Prophète, les compagnons choisissent Abou Bakr comme successeur, le calife. Lui puis Omar unifient l’Arabie et lancent les grandes conquêtes. Pour les chiites, c’est Ali qui aurait dû succéder au Prophète.",
+  points:[
+    "Réunis sous l’auvent (saqifa) des Banou Sa’ida, Ansar et Mouhajiroun se rallient à Abou Bakr.",
+    "Abou Bakr combat les tribus qui refusent de payer l’aumône ou suivent d’autres prophètes : ce sont les guerres de la ridda. Il meurt en 634.",
+    "Omar lui succède. Ses généraux battent les Byzantins au Yarmouk (636) et les Perses à Qadisiyya (636 ou 637).",
+    "Omar se rend en personne à Jérusalem en 638. Amr ibn al-As conquiert l’Égypte et fonde Foustat.",
+    "Omar crée des registres pour payer les soldats, fixe le calendrier de l’Hégire et fonde des villes-camps comme Koufa et Bassora. Il est assassiné en 644."
+  ],
+  world:"Fin de l’Empire sassanide (651), règne de l’empereur Tang Taizong en Chine (626–649).",
+  people:[["Abou Bakr","Premier calife (632–634), surnommé as-Siddiq, « le Véridique »."],["Omar ibn al-Khattab","Deuxième calife (634–644), surnommé al-Farouq."],["Amr ibn al-As","Conquérant de l’Égypte."],["Sa’d ibn Abi Waqqas","Vainqueur des Perses à Qadisiyya."]],
+  keyDates:[["632","Abou Bakr premier calife",632],["634","Omar deuxième calife",634],["636","Bataille du Yarmouk",636],["638","Omar à Jérusalem",638],["644","Assassinat d’Omar",644]],
+  map:{title:"Les premières conquêtes", layers:[], routes:[], cities:[["Médine",39.61,24.47,"r"],["Damas",36.29,33.51,"r"]],
+    pois:[["battle","Yarmouk",35.95,32.8,"r","Victoire décisive sur les Byzantins en 636."],["battle","Qadisiyya",44.4,31.7,"r","Victoire sur les Perses sassanides."],["site","Jérusalem",35.23,31.78,"l","Le calife Omar y entre en 638."],["site","Foustat",31.23,30.0,"l","Ville-camp fondée par Amr ibn al-As, à l’origine du Caire."]]},
+  quiz:[
+    {q:"Qui est le premier calife ?",a:["Abou Bakr","Omar","Ali","Othman"],e:"Il règne de 632 à 634."},
+    {q:"Que sont les guerres de la ridda ?",a:["Les guerres contre les tribus qui se détachent après la mort du Prophète","Les guerres contre Byzance","La guerre entre Ali et Mou’awiya","Les guerres contre les Perses"],e:"Ridda signifie « apostasie » ou « retour en arrière »."},
+    {q:"Quel calife se rend à Jérusalem en 638 ?",a:["Omar","Abou Bakr","Othman","Mou’awiya"],e:"La tradition raconte qu’il y entre humblement, à pied."},
+    {q:"Qui conquiert l’Égypte ?",a:["Amr ibn al-As","Khalid ibn al-Walid","Sa’d ibn Abi Waqqas","Ali"],e:"Il fonde Foustat, la future Le Caire."}
+  ]
+},
+{
+  short:"Othman et Ali", title:"Othman, Ali et la grande discorde", dates:"644 → 661",
+  lead:"Sous Othman, le texte du Coran est fixé, mais la colère monte contre son gouvernement. Son assassinat en 656 ouvre la première guerre civile de l’islam, la fitna, qui oppose des compagnons entre eux.",
+  points:[
+    "Un conseil de six compagnons, la choura, désigne Othman en 644. Gendre du Prophète par deux de ses filles, il est surnommé Dhou an-Nourayn, « celui aux deux lumières ».",
+    "Vers 650, il fait établir une version officielle du Coran, dont des copies sont envoyées dans les grandes villes.",
+    "Accusé de favoriser sa famille omeyyade, il est tué dans sa maison à Médine en 656.",
+    "Ali devient calife. Aïcha, Talha et Zoubayr s’opposent à lui : il les bat à la bataille du Chameau, près de Bassora, en 656.",
+    "Mou’awiya, gouverneur de Syrie, l’affronte à Siffin en 657. L’arbitrage qui suit divise le camp d’Ali : les kharijites le quittent, et l’un d’eux le tue à Koufa en 661."
+  ],
+  world:"En Chine, l’impératrice Wu Zetian prend de l’influence. En Europe, les royaumes anglo-saxons se christianisent.",
+  people:[["Othman ibn Affan","Troisième calife (644–656), qui fait fixer le texte du Coran."],["Ali ibn Abi Talib","Cousin et gendre du Prophète, quatrième calife (656–661), premier imam pour les chiites."],["Zayd ibn Thabit","Scribe du Prophète, chargé de rassembler le Coran."],["Mou’awiya","Gouverneur de Syrie, adversaire d’Ali."]],
+  keyDates:[["644","Othman troisième calife",644],["≈ 650","Version officielle du Coran",650],["656","Assassinat d’Othman ; bataille du Chameau",656],["657","Bataille de Siffin",657],["661","Assassinat d’Ali à Koufa",661]],
+  map:{title:"La grande discorde", layers:[], routes:[], cities:[["Médine",39.61,24.47,"r"],["Damas",36.29,33.51,"l"]],
+    pois:[["battle","Bataille du Chameau",47.8,30.5,"r","Victoire d’Ali sur Aïcha, Talha et Zoubayr, près de Bassora, en 656."],["battle","Siffin",38.6,35.95,"r","Ali face à Mou’awiya en 657, sur l’Euphrate."],["site","Koufa",44.4,32.03,"r","Capitale d’Ali, où il est assassiné en 661."]]},
+  quiz:[
+    {q:"Quel calife fait établir la version officielle du Coran ?",a:["Othman","Abou Bakr","Omar","Ali"],e:"Zayd ibn Thabit dirige le travail."},
+    {q:"Que signifie « Dhou an-Nourayn », surnom d’Othman ?",a:["Celui aux deux lumières","Le véridique","Le conquérant","Le lion de Dieu"],e:"Il a épousé successivement deux filles du Prophète, Rouqayya et Oumm Koulthoum."},
+    {q:"Contre qui Ali combat-il à la bataille du Chameau ?",a:["Aïcha, Talha et Zoubayr","Mou’awiya","Les kharijites","Les Byzantins"],e:"Le nom vient du chameau qui porte Aïcha au cœur de la bataille."},
+    {q:"Qui sont les kharijites ?",a:["Ceux qui quittent le camp d’Ali après Siffin","Les partisans de Mou’awiya","Les habitants de Médine","Les compagnons de l’Hégire"],e:"Leur nom signifie « ceux qui sortent »."}
+  ]
+},
+{
+  short:"Hassan et Hussein", title:"Hassan, Hussein et la fin d’une génération", dates:"661 → ≈ 700",
+  lead:"Après Ali, son fils Hassan renonce au califat au profit de Mou’awiya, qui fonde la dynastie omeyyade. La mort de Hussein à Karbala en 680 marque à jamais la mémoire chiite. Les derniers compagnons s’éteignent au début du VIIIe siècle.",
+  points:[
+    "En 661, Hassan, petit-fils du Prophète, laisse le pouvoir à Mou’awiya pour éviter une nouvelle guerre.",
+    "Mou’awiya gouverne depuis Damas et désigne son fils Yazid comme successeur : le califat devient héréditaire.",
+    "En 680, Hussein, frère de Hassan, refuse de prêter allégeance à Yazid. Il est tué à Karbala avec sa famille ; sa sœur Zaynab survit et témoigne.",
+    "Abdallah ibn az-Zoubayr, fils d’un compagnon, se proclame calife à La Mecque ; il est tué en 692.",
+    "Les compagnons les plus jeunes, comme Anas ibn Malik, serviteur du Prophète, meurent vers 700–710. Leurs récits, les hadiths, sont transmis par la génération suivante."
+  ],
+  world:"Fondation du royaume bulgare (681), construction du Dôme du Rocher à Jérusalem (691).",
+  people:[["Hassan ibn Ali","Petit-fils du Prophète, qui renonce au califat en 661."],["Hussein ibn Ali","Petit-fils du Prophète, tué à Karbala en 680."],["Zaynab bint Ali","Sœur de Hussein, témoin de Karbala."],["Anas ibn Malik","Serviteur du Prophète enfant, l’un des derniers compagnons."]],
+  keyDates:[["661","Hassan cède le pouvoir à Mou’awiya",661],["680","Mort de Hussein à Karbala",680],["692","Mort d’Abdallah ibn az-Zoubayr",692],["≈ 710","Mort des derniers compagnons",710]],
+  map:{title:"Le temps des Omeyyades", layers:[], routes:[], cities:[["Médine",39.61,24.47,"r"],["Koufa",44.4,32.03,"r"]],
+    pois:[["site","Damas",36.29,33.51,"l","Capitale de Mou’awiya et des Omeyyades."],["battle","Karbala",44.03,32.6,"l","Mort de Hussein en 680, commémorée chaque année à l’Achoura."],["site","La Mecque",39.83,21.42,"r","Abdallah ibn az-Zoubayr s’y proclame calife, jusqu’en 692."]]},
+  quiz:[
+    {q:"Qui renonce au califat en 661 au profit de Mou’awiya ?",a:["Hassan","Hussein","Ali","Yazid"],e:"Il veut éviter une nouvelle guerre entre musulmans."},
+    {q:"Où Hussein est-il tué en 680 ?",a:["À Karbala","À Siffin","À Koufa","À Damas"],e:"Les chiites commémorent sa mort chaque année à l’Achoura."},
+    {q:"Que devient le califat avec Mou’awiya ?",a:["Héréditaire","Électif","Partagé entre trois califes","Aboli"],e:"Il désigne son fils Yazid comme successeur."},
+    {q:"Qui est Anas ibn Malik ?",a:["Le serviteur du Prophète, l’un des derniers compagnons","Un calife omeyyade","Le fondateur d’une école de droit","Un général de Hussein"],e:"Il transmet de nombreux hadiths. Malik ibn Anas, fondateur du malikisme, est un autre personnage."}
+  ]
+}
+];
+const COMPAGNONS_THEMES=[
+  {title:"Les dix promis au paradis", intro:"Selon un hadith rapporté dans la tradition sunnite, le Prophète a annoncé le paradis à dix compagnons, nommés ensemble.",
+   items:[["Abou Bakr","Premier calife.",2],["Omar","Deuxième calife.",2],["Othman","Troisième calife.",3],["Ali","Quatrième calife.",3],["Talha ibn Oubaydallah","Défenseur du Prophète à Ouhoud, mort à la bataille du Chameau.",3],["Zoubayr ibn al-Awwam","Cousin du Prophète, mort après la bataille du Chameau.",3],["Abd ar-Rahman ibn Awf","Riche marchand très généreux, membre de la choura de 644.",3],["Sa’d ibn Abi Waqqas","Vainqueur de Qadisiyya.",2],["Sa’id ibn Zayd","L’un des premiers convertis, beau-frère d’Omar.",0],["Abou Oubayda ibn al-Jarrah","Commandant en Syrie, mort de la peste en 639.",2]]},
+  {title:"Les femmes compagnes", intro:"Des femmes jouent un rôle central dès les débuts : premières croyantes, combattantes, savantes.",
+   items:[["Khadija","Première croyante et premier soutien du Prophète.",0],["Soumayya","Mère d’Ammar, première martyre selon la tradition.",0],["Asma bint Abi Bakr","Elle ravitaille le Prophète et son père pendant l’Hégire.",1],["Noussayba bint Ka’b","Elle combat pour défendre le Prophète à Ouhoud.",1],["Aïcha","Épouse du Prophète, savante consultée par les compagnons, l’une des plus grandes transmettrices de hadiths.",1],["Hafsa","Fille d’Omar et épouse du Prophète, gardienne d’une copie du Coran.",3],["Fatima","Fille du Prophète, épouse d’Ali, mère de Hassan et Hussein.",2],["Zaynab bint Ali","Sœur de Hussein, témoin de Karbala.",4]]},
+  {title:"Ce qu’ils ont transmis", intro:"Les compagnons sont la source des hadiths, les récits des paroles et des actes du Prophète.",
+   items:[["Abou Hourayra","Le compagnon qui transmet le plus de hadiths.",1],["Aïcha","Plus de deux mille hadiths lui sont attribués.",1],["Abdallah ibn Abbas","Cousin du Prophète, grand commentateur du Coran.",4],["Abdallah ibn Omar","Fils d’Omar, réputé pour sa rigueur.",4],["Anas ibn Malik","Serviteur du Prophète pendant dix ans.",4],["Zayd ibn Thabit","Scribe de la révélation, il rassemble le Coran.",3],["Bilal","Premier muezzin : il appelle à la prière à Médine.",1]]}
+];
+const COMPAGNONS_TOP=[["610","Khadija, première croyante",0],["≈ 615","Émigration en Abyssinie",0],["622","Hégire avec Abou Bakr",1],["624","Bataille de Badr",1],["630","Retour à La Mecque",1],["632","Abou Bakr premier calife",2],["636","Bataille du Yarmouk",2],["656","Assassinat d’Othman ; Ali calife",3],["661","Mort d’Ali ; Mou’awiya calife",4],["680","Mort de Hussein à Karbala",4]];
+MORE.compagnons=[["Livre","Le Prophète Muhammad","Martin Lings, Seuil","La vie du Prophète et de ses compagnons, d’après les sources anciennes.",1],
+  ["Livre","La Grande Discorde","Hichem Djaït, Gallimard, 1989","La guerre entre compagnons, expliquée par un grand historien tunisien.",3],
+  ["Film","Le Message","Moustapha Akkad, 1976","Hamza, Bilal et les premiers croyants, de La Mecque à Médine.",1],
+  ["Série","Omar","Hatem Ali, MBC, 2012","Trente épisodes sur la vie du deuxième calife.",2]];
+SPANS.compagnons=[[610,622],[622,632],[632,644],[644,661],[661,710]];
+EXTRA_SUBS.push(["compagnons",COMPAGNONS_PERIODS]);
+GLOSS_NEW.push(
+  {t:"Sahaba",f:["sahaba"],r:["compagnons"],o:"De l’arabe, « les compagnons »",d:"Les personnes qui ont connu le Prophète, ont cru en lui et sont mortes musulmanes."},
+  {t:"Ansar",f:["Ansar","Ansari"],r:["compagnons","islam"],o:"De l’arabe, « les soutiens »",d:"Les habitants de Médine qui accueillent et soutiennent le Prophète et les émigrés."},
+  {t:"Mouhajiroun",f:["Mouhajiroun"],r:["compagnons"],o:"De l’arabe, « les émigrés »",d:"Les musulmans de La Mecque qui émigrent à Médine."},
+  {t:"Ridda",f:["ridda"],r:["compagnons","islam"],d:"Les guerres menées par Abou Bakr contre les tribus qui se détachent après la mort du Prophète."},
+  {t:"Choura",f:["choura"],r:["compagnons"],o:"De l’arabe, « consultation »",d:"Conseil chargé de délibérer ; celui de 644 désigne Othman."},
+  {t:"Kharijites",f:["kharijites"],r:["compagnons","islam"],o:"De l’arabe, « ceux qui sortent »",d:"Partisans d’Ali qui le quittent après l’arbitrage de Siffin, en 657."});
+
 /*+DATA*/
 /* ====================== GLOSSAIRE ====================== */
 /* t : mot, f : formes reconnues dans les fiches, o : origine, d : définition, r : rubriques */
@@ -1978,6 +2114,10 @@ const SUBJECTS={
   ottoman:{key:"ottoman",name:"L’Empire ottoman",short:"L’Empire ottoman",unit:"Période",unitPl:"périodes",periods:OTTOMAN_PERIODS,themes:OTTOMAN_THEMES,
     top:{title:"Les 10 dates à connaître",items:OTTOMAN_TOP},frame:"islam",defaultLayer:{},
     sub:"Six périodes, d’Osman Ier à la République de Turquie.",tag:"De 1299 à 1923"}
+,
+  compagnons:{key:"compagnons",name:"Les compagnons",short:"Les compagnons",unit:"Période",unitPl:"périodes",periods:COMPAGNONS_PERIODS,themes:COMPAGNONS_THEMES,
+    top:{title:"Les 10 dates à connaître",items:COMPAGNONS_TOP},frame:"islam",defaultLayer:{},
+    sub:"Cinq périodes, des premiers croyants à Karbala.",tag:"Les compagnons du Prophète"}
   /*+SUBJECTS*/
 };
 const SUBKEYS=Object.keys(SUBJECTS);
