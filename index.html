@@ -23,7 +23,7 @@
   --accent:#2C4BB5; --accent-soft:#E7ECFB; --saffron:#A86F00; --saffron-soft:#FBF2DE;
   --sea:#E2E9F6; --land:#EEF0F4; --coast:#9AA4C2;
   --good:#1D8357; --good-soft:#E2F3EA; --bad:#C23B3B; --bad-soft:#FBE7E7;
-  --c-maroc:#2C4BB5; --c-islam:#0F7A5A; --c-prophetes:#7B3F94;
+  --c-maroc:#2C4BB5; --c-islam:#0F7A5A; --c-prophetes:#7B3F94; --c-andalus:#A8343F; --c-ottoman:#14708F; --c-compagnons:#7A5A1E; --c-maghreb:#4F43A8;
   --serif:"Literata", Georgia, "Times New Roman", serif;
   --sans:"Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --display:var(--serif); --body:var(--sans);
@@ -35,7 +35,7 @@
     --accent:#93A6FF; --accent-soft:#1F2850; --saffron:#E9B44C; --saffron-soft:#2C2412;
     --sea:#152039; --land:#232A3F; --coast:#4B5579;
     --good:#4CC38A; --good-soft:#15301F; --bad:#FF8484; --bad-soft:#3A1C21;
-    --c-maroc:#93A6FF; --c-islam:#5CCFA6; --c-prophetes:#CF9BE6;
+    --c-maroc:#93A6FF; --c-islam:#5CCFA6; --c-prophetes:#CF9BE6; --c-andalus:#F28B92; --c-ottoman:#6CC6E4; --c-compagnons:#DDB36E; --c-maghreb:#ADA3F2;
     color-scheme: dark;
   }
 }
@@ -44,18 +44,30 @@
   --accent:#93A6FF; --accent-soft:#1F2850; --saffron:#E9B44C; --saffron-soft:#2C2412;
   --sea:#152039; --land:#232A3F; --coast:#4B5579;
   --good:#4CC38A; --good-soft:#15301F; --bad:#FF8484; --bad-soft:#3A1C21;
-  --c-maroc:#93A6FF; --c-islam:#5CCFA6; --c-prophetes:#CF9BE6;
+  --c-maroc:#93A6FF; --c-islam:#5CCFA6; --c-prophetes:#CF9BE6; --c-andalus:#F28B92; --c-ottoman:#6CC6E4; --c-compagnons:#DDB36E; --c-maghreb:#ADA3F2;
   color-scheme: dark;
 }
 /* Une couleur par rubrique */
 html[data-subject="islam"]{--accent:var(--c-islam);--accent-soft:#DDF1E8;--rail:#EDF4F0;--sea:#DCEBE6;--land:#ECF1EE;--coast:#8FB0A4}
 html[data-subject="prophetes"]{--accent:var(--c-prophetes);--accent-soft:#F2E4F7;--rail:#F4EFF6}
+html[data-subject="andalus"]{--accent:var(--c-andalus);--accent-soft:#F8E3E4;--rail:#F7F0F0;--sea:#E6EAF3;--land:#F2EEEC}
+html[data-subject="ottoman"]{--accent:var(--c-ottoman);--accent-soft:#DDF0F6;--rail:#EEF4F6}
+html[data-subject="compagnons"]{--accent:var(--c-compagnons);--accent-soft:#F4EBD9;--rail:#F6F2EA}
+html[data-subject="maghreb"]{--accent:var(--c-maghreb);--accent-soft:#E7E4F8;--rail:#F1F0F8}
 @media (prefers-color-scheme: dark){
   html[data-subject="islam"]:not([data-theme="light"]){--accent:var(--c-islam);--accent-soft:#163A2E;--rail:#0A1310;--sea:#112520;--land:#1E2E28;--coast:#3D6155}
   html[data-subject="prophetes"]:not([data-theme="light"]){--accent:var(--c-prophetes);--accent-soft:#38213F;--rail:#100C13}
+  html[data-subject="andalus"]:not([data-theme="light"]){--accent:var(--c-andalus);--accent-soft:#3E1E22;--rail:#130B0C}
+  html[data-subject="ottoman"]:not([data-theme="light"]){--accent:var(--c-ottoman);--accent-soft:#133340;--rail:#0A1215}
+  html[data-subject="compagnons"]:not([data-theme="light"]){--accent:var(--c-compagnons);--accent-soft:#3A2E17;--rail:#12100A}
+  html[data-subject="maghreb"]:not([data-theme="light"]){--accent:var(--c-maghreb);--accent-soft:#26224A;--rail:#0D0C16}
 }
 html[data-theme="dark"][data-subject="islam"]{--accent:var(--c-islam);--accent-soft:#163A2E;--rail:#0A1310;--sea:#112520;--land:#1E2E28;--coast:#3D6155}
 html[data-theme="dark"][data-subject="prophetes"]{--accent:var(--c-prophetes);--accent-soft:#38213F;--rail:#100C13}
+html[data-theme="dark"][data-subject="andalus"]{--accent:var(--c-andalus);--accent-soft:#3E1E22;--rail:#130B0C}
+html[data-theme="dark"][data-subject="ottoman"]{--accent:var(--c-ottoman);--accent-soft:#133340;--rail:#0A1215}
+html[data-theme="dark"][data-subject="compagnons"]{--accent:var(--c-compagnons);--accent-soft:#3A2E17;--rail:#12100A}
+html[data-theme="dark"][data-subject="maghreb"]{--accent:var(--c-maghreb);--accent-soft:#26224A;--rail:#0D0C16}
 
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -428,7 +440,7 @@ dialog::backdrop{background:rgba(10,15,40,.45)}
   .prog{order:6;margin:0 20px;padding:28px 0 0;border-top:1px solid var(--line)}
   .side-foot{order:7;margin:22px 20px 40px;padding:0;border:0}
   .navblk .side-h{display:none}
-  .subjects{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .subjects{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(108px,1fr);overflow-x:auto;gap:6px;scrollbar-width:none;padding-bottom:2px}
   .subj{grid-template-columns:1fr;justify-items:center;text-align:center;gap:5px;padding:10px 6px 9px;font-size:13.5px;background:var(--surface);border:1px solid var(--line)}
   .subj[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--c);border-color:var(--c)}
   .views{display:flex;overflow-x:auto;gap:4px;padding:0 20px 12px;scrollbar-width:none}
@@ -559,7 +571,7 @@ dialog::backdrop{background:rgba(10,15,40,.45)}
 
     <section class="view" id="v-comparee" hidden>
       <h2 class="vtitle">Frise comparée</h2>
-      <p class="intro">Le Maroc et le monde musulman sur un même axe, de 500 à aujourd’hui. Touche une période pour ouvrir sa fiche.</p>
+      <p class="intro">Les rubriques datées sur un même axe, de 500 à aujourd’hui. Touche une période pour ouvrir sa fiche.</p>
       <div class="cmp" id="cmp"></div>
     </section>
 
@@ -1489,6 +1501,203 @@ const MORE={
 const SPANS={maroc:[[-300000,-800],[-800,700],[681,974],[1040,1465],[1415,1659],[1666,1912],[1912,1956],[1956,2026]],
   islam:[[500,610],[570,632],[632,661],[661,750],[750,1258],[711,1492],[1055,1500],[1299,1924],[1798,2026]]};
 
+const EXTRA_SUBS=[],GLOSS_NEW=[];
+/* ====================== AL-ANDALUS ====================== */
+const ANDALUS_PERIODS=[
+{
+  short:"La conquête", title:"La conquête de l’Hispanie", dates:"711 → 756",
+  lead:"En 711, une armée surtout amazighe menée par Tariq ibn Ziyad traverse le détroit. En quelques années, le royaume wisigoth s’effondre et presque toute la péninsule devient al-Andalus, une province du califat omeyyade de Damas.",
+  points:[
+    "Au printemps 711, Tariq débarque au pied du rocher qui portera son nom : Jabal Tariq, Gibraltar.",
+    "En juillet, il bat le roi wisigoth Rodrigue près du Guadalete, puis prend Tolède, la capitale.",
+    "Son chef, le gouverneur de l’Ifriqiya Musa ibn Nusayr, le rejoint en 712 avec des troupes arabes. Vers 716, presque toute la péninsule est conquise.",
+    "Au nord, dans les Asturies, un chef nommé Pélage résiste à Covadonga vers 722 : la tradition espagnole y voit le début de la « Reconquista ».",
+    "En 732, une expédition vers la Gaule est arrêtée près de Poitiers par Charles Martel. En 740, les soldats amazighs, mal traités, se révoltent contre les chefs arabes."
+  ],
+  world:"La même année 711, les Omeyyades atteignent l’Indus. En Chine règne la dynastie Tang. En Gaule, les Carolingiens prennent le pouvoir.",
+  people:[["Tariq ibn Ziyad","Chef amazigh, affranchi de Musa ibn Nusayr, qui lance la conquête en 711."],["Musa ibn Nusayr","Gouverneur de l’Ifriqiya, il achève la conquête puis est rappelé à Damas."],["Rodrigue","Dernier roi wisigoth, vaincu et tué en 711."],["Pélage","Noble wisigoth, fondateur du royaume des Asturies."]],
+  keyDates:[["711","Tariq traverse le détroit et bat Rodrigue",711],["712","Musa ibn Nusayr rejoint Tariq",712],["≈ 722","Bataille de Covadonga",722],["732","Bataille de Poitiers",732],["740","Grande révolte amazighe",740]],
+  map:{title:"La conquête", layers:[], routes:[], cities:[["Tolède",-4.02,39.86,"r"],["Cordoue",-4.78,37.88,"b"],["Séville",-5.99,37.39,"l"]],
+    pois:[["site","Gibraltar",-5.35,36.14,"b","Le rocher de Tariq (Jabal Tariq), où débarque l’armée en 711."],
+          ["battle","Guadalete",-5.9,36.68,"l","Victoire de Tariq sur le roi Rodrigue en juillet 711."],
+          ["battle","Covadonga",-5.05,43.31,"r","Résistance de Pélage vers 722, début du royaume des Asturies."]]},
+  quiz:[
+    {q:"Qui mène l’armée qui traverse le détroit en 711 ?",a:["Tariq ibn Ziyad","Abd al-Rahman Ier","Youssef ibn Tachfine","Musa ibn Nusayr"],e:"Tariq, chef amazigh, lance la conquête. Musa ibn Nusayr le rejoint en 712."},
+    {q:"D’où vient le nom « Gibraltar » ?",a:["De Jabal Tariq, « la montagne de Tariq »","D’un roi wisigoth","Du latin « porte des colonnes »","D’une tribu amazighe"],e:"Le rocher porte encore le nom du conquérant."},
+    {q:"Quel peuple règne sur l’Hispanie avant 711 ?",a:["Les Wisigoths","Les Vandales","Les Romains","Les Francs"],e:"Le royaume wisigoth a Tolède pour capitale."},
+    {q:"Où l’expansion vers la Gaule est-elle arrêtée en 732 ?",a:["Près de Poitiers","À Covadonga","À Roncevaux","À Narbonne"],e:"Charles Martel bat l’armée d’Abd al-Rahman al-Ghafiqi."}
+  ]
+},
+{
+  short:"Émirat omeyyade", title:"L’émirat omeyyade de Cordoue", dates:"756 → 929",
+  lead:"Seul survivant du massacre de sa famille par les Abbassides, le prince omeyyade Abd al-Rahman fuit jusqu’en al-Andalus. Il y fonde en 756 un émirat indépendant, avec Cordoue pour capitale.",
+  points:[
+    "En 750, les Abbassides renversent les Omeyyades de Damas et tuent presque toute la famille. Abd al-Rahman s’échappe, traverse l’Afrique du Nord et débarque en al-Andalus en 755.",
+    "Proclamé émir à Cordoue en 756, il ne reconnaît pas l’autorité du calife abbasside de Bagdad.",
+    "Il lance en 785 la construction de la Grande Mosquée de Cordoue, agrandie par ses successeurs.",
+    "Sous Abd al-Rahman II (822–852), la cour s’ouvre aux modes de Bagdad, grâce au musicien Ziryab.",
+    "L’émirat reste fragile : à partir de 880, le rebelle Umar ibn Hafsun tient tête aux émirs depuis sa forteresse de Bobastro, jusqu’en 928."
+  ],
+  world:"Fondation de Bagdad (762), couronnement de Charlemagne (800), âge d’or abbasside sous Haroun al-Rachid.",
+  people:[["Abd al-Rahman Ier","« L’Immigré », fondateur de l’émirat de Cordoue en 756."],["Abd al-Rahman II","Émir de 822 à 852, il fait de Cordoue une capitale raffinée."],["Ziryab","Musicien venu de Bagdad, qui lance des modes dans la cuisine, la coiffure et la musique."],["Umar ibn Hafsun","Chef rebelle de Bobastro, en lutte contre Cordoue à partir de 880."]],
+  keyDates:[["756","Abd al-Rahman Ier émir de Cordoue",756],["778","Bataille de Roncevaux",778],["785","Début de la Grande Mosquée de Cordoue",785],["822","Arrivée de Ziryab à Cordoue",822],["880","Révolte d’Umar ibn Hafsun",880]],
+  map:{title:"L’émirat de Cordoue", layers:[], routes:[], cities:[["Tolède",-4.02,39.86,"r"],["Saragosse",-0.88,41.65,"r"],["Séville",-5.99,37.39,"l"]],
+    pois:[["monument","Grande Mosquée de Cordoue",-4.78,37.88,"t","Commencée en 785, agrandie jusqu’à la fin du Xe siècle. Elle devient une cathédrale en 1236."],
+          ["site","Bobastro",-4.77,36.9,"b","Forteresse du rebelle Umar ibn Hafsun, de 880 à 928."],
+          ["battle","Roncevaux",-1.32,43.01,"r","En 778, des Basques détruisent l’arrière-garde de Charlemagne, qui revient de Saragosse."]]},
+  quiz:[
+    {q:"Pourquoi Abd al-Rahman Ier s’enfuit-il en al-Andalus ?",a:["Les Abbassides ont massacré sa famille","Il est chassé par les Wisigoths","Il veut conquérir la Gaule","Il est envoyé par le calife de Bagdad"],e:"En 750, les Abbassides prennent le pouvoir et tuent presque tous les Omeyyades."},
+    {q:"Quelle est la capitale de l’émirat ?",a:["Cordoue","Séville","Tolède","Grenade"],e:"Cordoue reste la capitale jusqu’à la chute du califat en 1031."},
+    {q:"Qui est Ziryab ?",a:["Un musicien venu de Bagdad","Un rebelle de Bobastro","Un roi des Asturies","Un juriste malikite"],e:"Il transforme la vie de cour à Cordoue sous Abd al-Rahman II."},
+    {q:"Quand commence la construction de la Grande Mosquée de Cordoue ?",a:["785","711","929","1031"],e:"Abd al-Rahman Ier la commence en 785."}
+  ]
+},
+{
+  short:"Califat de Cordoue", title:"Le califat de Cordoue", dates:"929 → 1031",
+  lead:"En 929, Abd al-Rahman III se proclame calife. Cordoue devient l’une des plus grandes villes du monde, réputée pour ses bibliothèques, ses savants et son luxe. Un siècle plus tard, des guerres civiles font éclater le califat.",
+  points:[
+    "Abd al-Rahman III soumet les rebelles, puis prend le titre de calife en 929, face aux Fatimides d’Ifriqiya et aux Abbassides de Bagdad.",
+    "Il fait bâtir près de Cordoue la ville-palais de Madinat al-Zahra, à partir de 936.",
+    "Son fils al-Hakam II (961–976) réunit une immense bibliothèque et agrandit la Grande Mosquée.",
+    "Le vrai maître est ensuite le chambellan al-Mansour (Almanzor), qui mène des dizaines de raids au nord, jusqu’à Saint-Jacques-de-Compostelle en 997.",
+    "Après sa mort, une guerre civile, la fitna, éclate en 1009. Madinat al-Zahra est pillée et le califat disparaît en 1031."
+  ],
+  world:"Fondation du Caire par les Fatimides (969), Otton Ier empereur germanique (962), Hugues Capet roi de France (987).",
+  people:[["Abd al-Rahman III","Premier calife de Cordoue, de 912 (émir) à 961."],["Al-Hakam II","Calife lettré, célèbre pour sa bibliothèque."],["Al-Mansour (Almanzor)","Chambellan tout-puissant de 978 à 1002, célèbre pour ses raids."],["Hasdaï ibn Shaprout","Médecin et diplomate juif au service d’Abd al-Rahman III."]],
+  keyDates:[["929","Abd al-Rahman III se proclame calife",929],["936","Début de Madinat al-Zahra",936],["997","Raid d’al-Mansour sur Saint-Jacques-de-Compostelle",997],["1009","Début de la fitna",1009],["1031","Fin du califat de Cordoue",1031]],
+  map:{title:"Le califat vers l’an mil", layers:[], routes:[], cities:[["Tolède",-4.02,39.86,"r"],["Saragosse",-0.88,41.65,"r"],["Ceuta",-5.32,35.89,"b"]],
+    pois:[["monument","Cordoue",-4.78,37.88,"r","Capitale du califat, l’une des plus grandes villes de son temps."],
+          ["monument","Madinat al-Zahra",-4.87,37.89,"l","Ville-palais du calife, construite à partir de 936 et pillée en 1010."],
+          ["site","Saint-Jacques-de-Compostelle",-8.54,42.88,"r","Grand pèlerinage chrétien, pillé par al-Mansour en 997."]]},
+  quiz:[
+    {q:"Qui se proclame calife à Cordoue en 929 ?",a:["Abd al-Rahman III","Abd al-Rahman Ier","Al-Mansour","Al-Hakam II"],e:"Il se pose en rival des Fatimides et des Abbassides."},
+    {q:"Qu’est-ce que Madinat al-Zahra ?",a:["La ville-palais du calife","Une forteresse rebelle","Un royaume chrétien","Une mosquée de Séville"],e:"Elle est construite près de Cordoue à partir de 936."},
+    {q:"Quelle ville al-Mansour pille-t-il en 997 ?",a:["Saint-Jacques-de-Compostelle","Tolède","Barcelone","Narbonne"],e:"Il en rapporte les cloches de la cathédrale à Cordoue."},
+    {q:"Comment s’appelle la guerre civile qui détruit le califat ?",a:["La fitna","La Reconquista","Le jihad","Le mudéjar"],e:"Elle commence en 1009 ; le califat disparaît en 1031."}
+  ]
+},
+{
+  short:"Taïfas et Almoravides", title:"Les taïfas et les Almoravides", dates:"1031 → 1147",
+  lead:"Le califat éclate en une vingtaine de petits royaumes, les taïfas. Brillants mais divisés, ils paient tribut aux rois chrétiens. Après la chute de Tolède, ils appellent à l’aide les Almoravides du Maroc, qui finissent par les absorber.",
+  points:[
+    "Les taïfas (de l’arabe ta’ifa, « faction ») se partagent al-Andalus : Séville, Tolède, Saragosse, Grenade, Badajoz…",
+    "Leurs cours rivalisent de poètes et de savants, mais leurs rois paient aux royaumes chrétiens un tribut, les parias.",
+    "En 1085, Alphonse VI de Castille prend Tolède. Les rois des taïfas appellent alors Youssef ibn Tachfine, qui bat Alphonse VI à Zallaqa en 1086.",
+    "De 1090 à 1094, les Almoravides déposent les rois des taïfas. Le roi-poète al-Mu’tamid de Séville meurt en exil à Aghmat, au Maroc.",
+    "Le Cid, chevalier castillan, prend Valence en 1094 ; les Almoravides la reprennent en 1102."
+  ],
+  world:"Conquête de l’Angleterre par Guillaume (1066), première croisade et prise de Jérusalem (1099), fondation de Marrakech (≈ 1070).",
+  people:[["Al-Mu’tamid","Roi-poète de Séville, exilé par les Almoravides à Aghmat."],["Alphonse VI","Roi de Castille et León, qui prend Tolède en 1085."],["Youssef ibn Tachfine","Émir almoravide, vainqueur à Zallaqa en 1086."],["Le Cid","Rodrigo Díaz de Vivar, chevalier castillan, maître de Valence de 1094 à 1099."]],
+  keyDates:[["1031","Début des taïfas",1031],["1085","Alphonse VI prend Tolède",1085],["1086","Victoire almoravide à Zallaqa",1086],["1094","Le Cid prend Valence",1094],["1102","Les Almoravides reprennent Valence",1102]],
+  map:{title:"Les taïfas et les Almoravides", layers:[], routes:[], cities:[["Séville",-5.99,37.39,"l"],["Grenade",-3.6,37.18,"b"],["Saragosse",-0.88,41.65,"r"],["Marrakech",-7.99,31.63,"r"]],
+    pois:[["site","Tolède",-4.02,39.86,"r","Prise par Alphonse VI en 1085 : un tournant de la Reconquista."],
+          ["battle","Zallaqa",-6.9,38.95,"l","Victoire de Youssef ibn Tachfine sur Alphonse VI en 1086, près de Badajoz."],
+          ["site","Valence",-0.38,39.47,"r","Conquise par le Cid en 1094, reprise par les Almoravides en 1102."],
+          ["site","Aghmat",-7.8,31.4,"l","Lieu d’exil et tombeau d’al-Mu’tamid de Séville."]]},
+  quiz:[
+    {q:"Que sont les taïfas ?",a:["Les petits royaumes nés de la chute du califat","Des impôts payés aux chrétiens","Des tribus amazighes","Des écoles de droit"],e:"Le mot vient de l’arabe ta’ifa, « faction »."},
+    {q:"Quelle ville Alphonse VI prend-il en 1085 ?",a:["Tolède","Cordoue","Grenade","Séville"],e:"La chute de Tolède pousse les taïfas à appeler les Almoravides."},
+    {q:"Qui remporte la bataille de Zallaqa en 1086 ?",a:["Youssef ibn Tachfine","Le Cid","Alphonse VI","Al-Mu’tamid"],e:"La victoire almoravide arrête pour un temps l’avance castillane."},
+    {q:"Où meurt en exil le roi-poète al-Mu’tamid ?",a:["À Aghmat, au Maroc","À Grenade","À Tolède","À Bagdad"],e:"Les Almoravides le déposent en 1091 ; il meurt à Aghmat en 1095."}
+  ]
+},
+{
+  short:"Almohades", title:"Les Almohades", dates:"1147 → 1248",
+  lead:"Venus eux aussi du Maroc, les Almohades prennent le contrôle d’al-Andalus à partir de 1147 et font de Séville leur capitale andalouse. C’est l’époque d’Ibn Rochd et de la Giralda, mais aussi de la grande défaite de Las Navas de Tolosa.",
+  points:[
+    "Les Almohades s’emparent de Séville en 1147, puis du reste d’al-Andalus en quelques décennies.",
+    "Séville se couvre de monuments : la grande mosquée et son minaret, la Giralda (1184–1198).",
+    "La pensée brille : Ibn Tufayl écrit le roman philosophique Hayy ibn Yaqzan, Ibn Rochd (Averroès) commente Aristote.",
+    "Les Almohades battent la Castille à Alarcos en 1195, mais sont écrasés à Las Navas de Tolosa en 1212 par une coalition de rois chrétiens.",
+    "Les grandes villes tombent ensuite : Cordoue en 1236, Valence en 1238, Séville en 1248."
+  ],
+  world:"Saladin reprend Jérusalem (1187), Gengis Khan unifie les Mongols (1206), Grande Charte en Angleterre (1215).",
+  people:[["Abou Yaqoub Youssef","Calife almohade, protecteur d’Ibn Tufayl et d’Ibn Rochd."],["Ibn Rochd (Averroès)","Philosophe, juge et médecin né à Cordoue (1126–1198), grand commentateur d’Aristote."],["Ibn Tufayl","Médecin et philosophe, auteur de Hayy ibn Yaqzan."],["Maïmonide","Philosophe juif né à Cordoue en 1138, installé ensuite au Caire."]],
+  keyDates:[["1147","Les Almohades prennent Séville",1147],["1184","Début de la Giralda",1184],["1195","Victoire almohade à Alarcos",1195],["1212","Défaite de Las Navas de Tolosa",1212],["1248","Chute de Séville",1248]],
+  map:{title:"Al-Andalus almohade", layers:[], routes:[], cities:[["Cordoue",-4.78,37.88,"t"],["Valence",-0.38,39.47,"r"],["Marrakech",-7.99,31.63,"r"]],
+    pois:[["monument","La Giralda",-5.99,37.39,"l","Minaret de la grande mosquée almohade de Séville (1184–1198), devenu clocher."],
+          ["battle","Alarcos",-3.99,38.95,"r","Victoire almohade sur la Castille en 1195."],
+          ["battle","Las Navas de Tolosa",-3.58,38.28,"r","Défaite décisive des Almohades en 1212."]]},
+  quiz:[
+    {q:"Quelle ville devient la capitale andalouse des Almohades ?",a:["Séville","Cordoue","Grenade","Tolède"],e:"Séville se couvre de monuments, dont la Giralda."},
+    {q:"Quel philosophe né à Cordoue commente Aristote ?",a:["Ibn Rochd","Ibn Khaldoun","Ibn Battuta","Ibn Sina"],e:"Les Latins l’appellent Averroès."},
+    {q:"Quelle bataille de 1212 est une grande défaite almohade ?",a:["Las Navas de Tolosa","Alarcos","Zallaqa","Guadalete"],e:"Une coalition de rois chrétiens l’emporte. À Alarcos (1195), les Almohades avaient gagné."},
+    {q:"Qu’est-ce que la Giralda ?",a:["Le minaret de la grande mosquée de Séville","Un palais de Grenade","Une forteresse castillane","Un traité de philosophie"],e:"Elle devient le clocher de la cathédrale de Séville."}
+  ]
+},
+{
+  short:"Grenade nasride", title:"Le royaume nasride de Grenade", dates:"1238 → 1492",
+  lead:"Dernier État musulman de la péninsule, le royaume de Grenade survit plus de deux siècles et demi, souvent vassal de la Castille. Il laisse l’un des plus beaux palais du monde, l’Alhambra.",
+  points:[
+    "Muhammad Ier ibn al-Ahmar fonde la dynastie nasride et s’installe à Grenade en 1238.",
+    "Le royaume, de Grenade à Malaga et Almería, paie souvent tribut à la Castille et joue de l’appui des Mérinides du Maroc.",
+    "L’Alhambra prend sa forme actuelle au XIVe siècle, sous Youssef Ier et Muhammad V, avec la cour des Lions.",
+    "Le vizir Ibn al-Khatib, poète et historien, fait graver ses vers sur les murs du palais.",
+    "Isabelle de Castille et Ferdinand d’Aragon conquièrent le royaume ville par ville : Malaga tombe en 1487 et Boabdil rend Grenade le 2 janvier 1492."
+  ],
+  world:"Chute de Bagdad (1258), peste noire (1347–1352), prise de Constantinople par les Ottomans (1453), voyage de Christophe Colomb (1492).",
+  people:[["Muhammad Ier ibn al-Ahmar","Fondateur de la dynastie nasride."],["Muhammad V","Sultan de Grenade (1354–1391), bâtisseur de la cour des Lions."],["Ibn al-Khatib","Vizir, poète et historien (1313–1374)."],["Boabdil","Muhammad XII, dernier sultan, qui rend Grenade en 1492."]],
+  keyDates:[["1238","Muhammad Ier s’installe à Grenade",1238],["1354","Début du règne de Muhammad V",1354],["1487","Chute de Malaga",1487],["1492","Boabdil rend Grenade",1492]],
+  map:{title:"Le royaume de Grenade", layers:[], routes:[], cities:[["Almería",-2.46,36.84,"r"],["Séville",-5.99,37.39,"l"],["Fès",-5.0,34.03,"r"]],
+    pois:[["monument","Alhambra",-3.59,37.18,"t","Palais et citadelle des Nasrides, sur la colline qui domine Grenade."],
+          ["site","Malaga",-4.42,36.72,"l","Grand port nasride, pris par les Rois catholiques en 1487."]]},
+  quiz:[
+    {q:"Quel est le dernier État musulman de la péninsule ?",a:["Le royaume nasride de Grenade","La taïfa de Séville","Le califat de Cordoue","L’émirat de Saragosse"],e:"Il dure de 1238 à 1492."},
+    {q:"Quel palais les Nasrides laissent-ils à Grenade ?",a:["L’Alhambra","Madinat al-Zahra","La Giralda","Le Chellah"],e:"Sa cour des Lions date du règne de Muhammad V."},
+    {q:"Qui rend Grenade en janvier 1492 ?",a:["Boabdil","Ibn al-Khatib","Muhammad V","Al-Mu’tamid"],e:"Muhammad XII, dit Boabdil, remet les clés aux Rois catholiques."},
+    {q:"Quels souverains conquièrent Grenade ?",a:["Isabelle de Castille et Ferdinand d’Aragon","Alphonse VI et le Cid","Charles Martel et Pépin","Philippe II et Charles Quint"],e:"On les appelle les Rois catholiques."}
+  ]
+},
+{
+  short:"Les Morisques", title:"Mudéjars et Morisques", dates:"1492 → 1609",
+  lead:"Après 1492, des centaines de milliers de musulmans vivent encore en Espagne. Convertis de force, ils deviennent les Morisques. Soupçonnés et persécutés, ils sont finalement expulsés de 1609 à 1614 ; beaucoup s’installent au Maghreb.",
+  points:[
+    "Les musulmans restés sous domination chrétienne, appelés mudéjars, gardaient au début leur religion.",
+    "Les conversions forcées commencent à Grenade en 1499–1502, puis en Aragon en 1526 : les convertis sont appelés Morisques.",
+    "L’usage de l’arabe, des vêtements et des coutumes musulmanes est interdit. Les Morisques des Alpujarras se révoltent de 1568 à 1571.",
+    "Philippe III ordonne leur expulsion en 1609 : environ 300 000 personnes quittent l’Espagne jusqu’en 1614.",
+    "Beaucoup s’installent au Maroc (Rabat-Salé, Tétouan), en Algérie et en Tunisie, où ils apportent leur savoir-faire et leur musique."
+  ],
+  world:"Expulsion des Juifs d’Espagne (1492), Soliman le Magnifique (1520–1566), bataille des Trois Rois au Maroc (1578).",
+  people:[["Cisneros","Cardinal qui impose les conversions à Grenade en 1499–1502."],["Aben Humeya","Chef de la révolte des Alpujarras en 1568."],["Philippe III","Roi d’Espagne qui ordonne l’expulsion des Morisques en 1609."]],
+  keyDates:[["1492","Expulsion des Juifs d’Espagne",1492],["1502","Conversions forcées en Castille",1502],["1568","Révolte des Alpujarras",1568],["1609","Début de l’expulsion des Morisques",1609],["1627","Les Morisques fondent la république de Salé",1627]],
+  map:{title:"Le grand départ", layers:[], routes:[], cities:[["Grenade",-3.6,37.18,"t"],["Tunis",10.18,36.8,"b"],["Fès",-5.0,34.03,"r"]],
+    pois:[["battle","Alpujarras",-3.2,36.95,"b","Montagnes au sud de Grenade, théâtre de la révolte de 1568–1571."],
+          ["site","Valence",-0.38,39.47,"r","Région où vivent de nombreux Morisques ; l’expulsion y commence en 1609."],
+          ["site","Rabat-Salé",-6.8,34.03,"l","Des Morisques y fondent une république de corsaires en 1627."],
+          ["site","Tétouan",-5.37,35.57,"r","Ville rebâtie par des Andalous à la fin du XVe siècle."]]},
+  quiz:[
+    {q:"Comment appelle-t-on les musulmans convertis de force au christianisme ?",a:["Les Morisques","Les Mozarabes","Les Mudéjars","Les Muladis"],e:"Les mudéjars sont les musulmans restés musulmans sous domination chrétienne."},
+    {q:"Où éclate la grande révolte de 1568 ?",a:["Dans les Alpujarras","À Valence","À Tolède","À Séville"],e:"Ces montagnes se trouvent au sud de Grenade."},
+    {q:"Quand commence l’expulsion des Morisques ?",a:["1609","1492","1502","1571"],e:"Elle dure jusqu’en 1614 et touche environ 300 000 personnes."},
+    {q:"Quelle république les Morisques fondent-ils au Maroc ?",a:["La république de Salé","La république de Fès","La république de Tanger","La république d’Essaouira"],e:"Elle vit surtout de la course en mer."}
+  ]
+}
+];
+const ANDALUS_THEMES=[
+  {title:"Savants et lettrés", intro:"Pendant huit siècles, al-Andalus est l’un des grands foyers de savoir de la Méditerranée.",
+   items:[["IXe s. · Ziryab","Musicien venu de Bagdad, il ajoute une cinquième corde au luth et lance des modes à Cordoue.",1],["IXe s. · Abbas ibn Firnas","Savant de Cordoue, célèbre pour une tentative de vol avec des ailes.",1],["Xe s. · Al-Zahrawi","Chirurgien de Madinat al-Zahra, dont le traité est traduit en latin.",2],["XIe s. · Ibn Hazm","Penseur de Cordoue, auteur du Collier de la colombe, un traité sur l’amour.",3],["XIe s. · Ibn Zaydun et Wallada","Un poète et une princesse poétesse de Cordoue, aux amours célèbres.",3],["XIIe s. · Ibn Rochd","Philosophe et juge, commentateur d’Aristote.",4],["XIIe s. · Maïmonide","Philosophe et médecin juif né à Cordoue.",4],["XIIIe s. · Ibn Arabi","Grand maître soufi, né à Murcie en 1165, mort à Damas.",4],["XIVe s. · Ibn al-Khatib","Vizir et poète de Grenade.",5]]},
+  {title:"Trois religions", intro:"Musulmans, chrétiens et juifs vivent côte à côte, avec des droits inégaux et des périodes de calme comme de tension.",
+   items:[["Dhimmis","Chrétiens et juifs sont protégés, libres de leur culte, mais paient un impôt spécial et ont moins de droits.",1],["Mozarabes","Chrétiens arabisés vivant en terre d’islam.",1],["Muladis","Chrétiens convertis à l’islam et leurs descendants, vite majoritaires.",1],["Xe s.","Hasdaï ibn Shaprout, médecin juif, est un proche conseiller du calife.",2],["XIIe s.","À Tolède, devenue castillane, des traducteurs passent les œuvres arabes en latin.",3],["Mudéjars","Musulmans vivant sous domination chrétienne ; leur art mêle les deux traditions.",5],["1492","Expulsion des Juifs, puis conversions forcées des musulmans.",6]]},
+  {title:"Ce qu’il reste d’al-Andalus", intro:"L’héritage andalou se voit encore dans la langue, les paysages et les arts, en Espagne comme au Maghreb.",
+   items:[["Les mots","Environ 4 000 mots espagnols viennent de l’arabe : aceite (huile), azúcar (sucre), alcalde (maire), ojalá (pourvu que).",1],["L’eau","Norias, canaux d’irrigation et jardins, comme ceux du Generalife.",5],["Les monuments","La Mezquita de Cordoue, la Giralda de Séville, l’Alhambra de Grenade.",2],["La musique","La musique arabo-andalouse, la nouba, se joue encore à Fès, Tlemcen ou Tunis.",6],["Les familles","Des noms comme Torres, Bargach ou Molina rappellent les origines andalouses de familles du Maghreb.",6]]}
+];
+const ANDALUS_TOP=[["711","Tariq ibn Ziyad traverse le détroit",0],["756","Abd al-Rahman Ier émir de Cordoue",1],["785","Début de la Grande Mosquée de Cordoue",1],["929","Proclamation du califat de Cordoue",2],["1031","Fin du califat, début des taïfas",3],["1085","Alphonse VI prend Tolède",3],["1212","Défaite de Las Navas de Tolosa",4],["1238","Les Nasrides à Grenade",5],["1492","Chute de Grenade",5],["1609","Expulsion des Morisques",6]];
+MORE.andalus=[["Livre","Al-Andalus, 711–1492","Pierre Guichard, Hachette (Pluriel)","La synthèse de référence par un grand historien de l’Espagne musulmane.",null],
+  ["Livre","L’Andalousie arabe","María Rosa Menocal, Autrement","Une histoire culturelle vivante des trois religions.",2],
+  ["Livre","Contes de l’Alhambra","Washington Irving, 1832","Légendes de Grenade recueillies par un écrivain américain logé dans l’Alhambra.",5],
+  ["Roman","Léon l’Africain","Amin Maalouf, 1986","La chute de Grenade et l’exil vers Fès, vus par un enfant de 1492.",5],
+  ["Film","Le Destin","Youssef Chahine, 1997","Ibn Rochd face au fanatisme, à Cordoue.",4]];
+SPANS.andalus=[[711,756],[756,929],[929,1031],[1031,1147],[1147,1248],[1238,1492],[1492,1609]];
+EXTRA_SUBS.push(["andalus",ANDALUS_PERIODS]);
+GLOSS_NEW.push(
+  {t:"Taïfa",f:["taïfa","taïfas"],r:["andalus"],o:"De l’arabe ta’ifa, « faction »",d:"Petit royaume musulman né de l’éclatement du califat de Cordoue en 1031."},
+  {t:"Morisque",f:["Morisque","Morisques"],r:["andalus","maroc"],d:"Musulman d’Espagne converti de force au christianisme après 1500, expulsé de 1609 à 1614."},
+  {t:"Mudéjar",f:["mudéjar","mudéjars"],r:["andalus"],d:"Musulman vivant sous domination chrétienne en Espagne ; désigne aussi un art qui mêle styles islamique et chrétien."},
+  {t:"Mozarabe",f:["Mozarabes","mozarabe"],r:["andalus"],d:"Chrétien arabisé vivant en terre d’islam, en al-Andalus."},
+  {t:"Reconquista",f:["Reconquista"],r:["andalus"],o:"Mot espagnol, « reconquête »",d:"Nom donné en Espagne à la conquête progressive d’al-Andalus par les royaumes chrétiens, de 722 à 1492."});
+
+/*+DATA*/
 /* ====================== GLOSSAIRE ====================== */
 /* t : mot, f : formes reconnues dans les fiches, o : origine, d : définition, r : rubriques */
 const GLOSSARY=[
@@ -1580,6 +1789,11 @@ const GLOSSARY=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* Nouvelles rubriques : termes ajoutés, et rattachement des termes existants qui apparaissent dans leurs fiches */
+GLOSS_NEW.forEach(n=>{const lf=n.f.map(x=>x.toLowerCase());const g=GLOSSARY.find(g=>g.f.some(x=>lf.includes(x.toLowerCase())));
+  if(g)n.r.forEach(k=>{if(!g.r.includes(k))g.r.push(k);});else GLOSSARY.push(n);});
+EXTRA_SUBS.forEach(([k,per])=>{const txt=JSON.stringify(per);GLOSSARY.forEach(g=>{
+  if(!g.r.includes(k)&&g.f.some(f=>new RegExp("(?<![\\p{L}])"+f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}])","iu").test(txt)))g.r.push(k);});});
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Matières ---------- */
@@ -1596,7 +1810,11 @@ const SUBJECTS={
   prophetes:{key:"prophetes",name:"Les prophètes",short:"Prophètes",unit:"Étape",unitPl:"étapes",periods:PROPHET_CHAPTERS,themes:PROPHET_THEMES,
     top:{title:"Les 25 prophètes dans l’ordre de la tradition",items:PROPHETS.map(p=>[`${p.n}. ${p.name}`,p.bible?`Bible : ${p.bible}`:(p.bnote||"Absent de la Bible"),p.ci])},
     frame:null,prophets:true,defaultLayer:{},
-    sub:"Les 25 prophètes cités dans le Coran, selon la tradition musulmane.",tag:"Les 25 prophètes cités dans le Coran"}
+    sub:"Les 25 prophètes cités dans le Coran, selon la tradition musulmane.",tag:"Les 25 prophètes cités dans le Coran"},
+  andalus:{key:"andalus",name:"Al-Andalus",short:"Al-Andalus",unit:"Période",unitPl:"périodes",periods:ANDALUS_PERIODS,themes:ANDALUS_THEMES,
+    top:{title:"Les 10 dates à connaître",items:ANDALUS_TOP},frame:"maroc",defaultLayer:{},
+    sub:"Sept périodes, de la conquête de 711 à l’expulsion des Morisques.",tag:"De 711 à 1609"}
+  /*+SUBJECTS*/
 };
 const SUBKEYS=Object.keys(SUBJECTS);
 SUBKEYS.forEach(k=>{SUBJECTS[k].cur=0;});
@@ -1924,14 +2142,18 @@ function drawMap(){
 addEventListener("resize",()=>{if(!S.prophets)drawLabels();});
 
 /* ---------- Matières, onglets et frise ---------- */
-const VIEWS=[["periodes",""],["revision","Révision du jour"],["flashcards","Flashcards"],["quiz-general","Quiz général"],["frise-jeu","Jeu de la frise"],["themes","Thèmes"],["quiz-carte","Quiz carte",k=>!!SUBJECTS[k].frame],["reperes",""],["comparee","Frise comparée",k=>!!SPANS[k]],["bilan","Mon bilan"],["glossaire","Glossaire"],["resume","Résumé express"]];
+const VIEWS=[["periodes",""],["revision","Révision du jour"],["flashcards","Flashcards"],["quiz-general","Quiz général"],["frise-jeu","Jeu de la frise"],["themes","Thèmes"],["quiz-carte","Quiz carte",k=>!!SUBJECTS[k].frame],["reperes","",k=>!!REP[k]],["comparee","Frise comparée",k=>!!SPANS[k]],["bilan","Mon bilan"],["glossaire","Glossaire"],["resume","Résumé express"]];
 const viewOk=(v,k)=>VIEWS.some(x=>x[0]===v&&(!x[2]||x[2](k)));
 let view="periodes";
 const viewHash=(k,v)=>`#${k}-${v==="periodes"?"periode-"+(SUBJECTS[k].cur+1):v}`;
 const ICONS={
   maroc:`<svg viewBox="0 0 40 40"><rect x="9" y="9" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="9" y="9" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".5" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="3.5" fill="currentColor"/></svg>`,
   islam:`<svg viewBox="0 0 40 40"><path d="M9 33V19a11 11 0 0 1 22 0v14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 33V22a5 5 0 0 1 10 0v11" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".5"/><line x1="5" y1="34" x2="35" y2="34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`,
-  prophetes:`<svg viewBox="0 0 40 40"><path d="M20 12c-4-3-9-3-13-1v20c4-2 9-2 13 1z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 12c4-3 9-3 13-1v20c-4-2-9-2-13 1z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" opacity=".5"/></svg>`
+  prophetes:`<svg viewBox="0 0 40 40"><path d="M20 12c-4-3-9-3-13-1v20c4-2 9-2 13 1z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 12c4-3 9-3 13-1v20c-4-2-9-2-13 1z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" opacity=".5"/></svg>`,
+  andalus:`<svg viewBox="0 0 40 40"><path d="M11 34V20a9 9 0 0 1 18 0v14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 20c0-7 4-12 9-12s9 5 9 12" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".5" transform="translate(0 3)"/><line x1="6" y1="34" x2="34" y2="34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  ottoman:`<svg viewBox="0 0 40 40"><path d="M23 8a11 11 0 1 0 8 19 9 9 0 1 1-8-19z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 14l1.3 2.8 3 .3-2.3 2 .7 3-2.7-1.6-2.7 1.6.7-3-2.3-2 3-.3z" fill="currentColor" opacity=".6"/></svg>`,
+  compagnons:`<svg viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="27" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".5"/><path d="M5 33c1-6 5-9 9-9s8 3 9 9M18 33c1-6 5-9 9-9s8 3 9 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  maghreb:`<svg viewBox="0 0 40 40"><path d="M4 31l10-14 6 8 5-6 11 12z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="29" cy="10" r="3.5" fill="currentColor" opacity=".55"/></svg>`
 };
 function drawSubjects(){
   document.documentElement.dataset.subject=S.key;
@@ -2441,7 +2663,7 @@ function drawCompare(){
     X=y=>pad+(Math.max(y,Y0)-Y0)*pxy, W=X(Y1)+pad, ROW=54;
   let ticks="";for(let y=600;y<=2000;y+=100)ticks+=`<div class="tick" style="left:${X(y)}px"><span>${y}</span></div>`;
   let top=40, lanes="";
-  ["maroc","islam"].forEach(k=>{
+  Object.keys(SPANS).forEach(k=>{
     const sub=SUBJECTS[k], rows=[], items=[];
     SPANS[k].forEach(([a,b],i)=>{if(b<=Y0)return;const p=sub.periods[i];
       const x=X(a), w=Math.max(X(b)-x,4), lw=Math.max(p.short.length*7.6,p.dates.replace(/\s*\(.*\)/,"").length*6.4)+14, end=Math.max(x+w,x+lw);
@@ -2609,7 +2831,7 @@ function drawGlossary(){
 let drawnKey="", frameKey="";
 function route(scroll,hash){
   const h=(hash==null?location.hash:hash).slice(1);
-  let m=/^(maroc|islam|prophetes)-(.+)$/.exec(h), sk=S.key, rest=h;
+  let m=new RegExp(`^(${SUBKEYS.join("|")})-(.+)$`).exec(h), sk=S.key, rest=h;
   if(m){sk=m[1];rest=m[2];}
   else if(/^periode-\d+$/.test(h))sk="maroc";
   if(sk!==S.key){S.cur=current;S=SUBJECTS[sk];PER=S.periods;current=S.cur;}
