@@ -176,6 +176,8 @@ select{font:inherit;font-size:15px;padding:9px 11px;border-radius:10px;border:1p
 .prophet .det{margin-bottom:22px}
 .prophet .det h4{font-size:17.5px}
 .prophet .det p{font-size:16.5px}
+.qdone{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 28px;padding:14px 18px;border-radius:12px;background:var(--accent-soft)}
+.qdone p{margin:0;font-size:15.5px;line-height:1.5;flex:1 1 280px}
 .world{margin:0 0 48px;padding:20px 24px;border-radius:16px;background:var(--saffron-soft)}
 .world b{display:block;font-size:14px;font-weight:600;color:var(--saffron);margin-bottom:6px}
 .world p{margin:0;font-family:var(--serif);font-size:16.5px;line-height:1.65}
@@ -2878,7 +2880,9 @@ function setSync(s){
   if(info)info.textContent=!SYNC.token?"Aucun jeton : la progression reste dans ce navigateur.":SYNC.at?"Dernière synchro : "+new Date(SYNC.at).toLocaleString("fr-FR"):"Pas encore synchronisé.";
 }
 function adopt(r){
-  store=clean(r);
+  const old=store;store=clean(r);
+  // Une ancienne version de l’app n’envoie pas les réponses : garder celles de cet appareil
+  if(SUBKEYS.every(k=>!Object.keys(store.s[k].ans).length))SUBKEYS.forEach(k=>{store.s[k].ans=old.s[k].ans;});
   try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
   if(typeof redrawAll==="function")redrawAll();
 }
@@ -3231,11 +3235,11 @@ function drawFiche(){
 }
 
 /* ---------- Quiz de période ---------- */
-let answers={}, order=[];
+let answers={}, order=[], reveal=false;
 /* Les réponses données restent affichées jusqu’à « Recommencer » */
 function newQuiz(){
   const qs=PER[current].quiz, sv=ST().ans[current]||{};
-  answers={};qs.forEach((q,i)=>{if(sv[i]!==undefined)answers[i]=q.a[sv[i]];});
+  reveal=false;answers={};qs.forEach((q,i)=>{if(sv[i]!==undefined)answers[i]=q.a[sv[i]];});
   order=qs.map(q=>shuffle(q.a));drawQuiz();
 }
 function drawQuiz(){
@@ -3246,15 +3250,16 @@ function drawQuiz(){
   const best=ST().best[current];
   $("quiz").innerHTML=`
     <h3 id="quizTitle">Teste-toi sur « ${p.short} »</h3>
+    ${best!==undefined&&!Object.keys(answers).length?`<div class="qdone"><p><b>Quiz déjà fait</b>, meilleur score : ${best}/${qs.length}. Tes réponses de cette fois-là n’ont pas été enregistrées.</p><button type="button" id="reveal">${reveal?"Masquer les réponses":"Voir les bonnes réponses"}</button></div>`:""}
     <div class="qlist">${qs.map((q,i)=>{
-      const chosen=answers[i];
+      const chosen=answers[i], shown=chosen!==undefined||reveal;
       return `<div class="q"><p class="prompt">${i+1}. ${q.q}</p>
         <div class="opts">${order[i].map((o,j)=>{
           let cls="";
-          if(chosen!==undefined){if(o===q.a[0])cls="right";else if(o===chosen)cls="wrong";}
-          return `<button type="button" class="${cls}" data-q="${i}" data-o="${j}" ${chosen!==undefined?"disabled":""}>${o}</button>`;
+          if(shown){if(o===q.a[0])cls="right";else if(o===chosen)cls="wrong";}
+          return `<button type="button" class="${cls}" data-q="${i}" data-o="${j}" ${shown?"disabled":""}>${o}</button>`;
         }).join("")}</div>
-        ${chosen!==undefined?`<p class="expl"><b>${chosen===q.a[0]?"Bonne réponse.":"Réponse : "+q.a[0]+"."}</b> ${q.e}</p>`:""}
+        ${shown?`<p class="expl"><b>${chosen===q.a[0]?"Bonne réponse.":"Réponse : "+q.a[0]+"."}</b> ${q.e}</p>`:""}
       </div>`;}).join("")}</div>
     ${done?`<div class="score"><span>Score : <b>${score}/${qs.length}</b>${best!==undefined?` · meilleur score <b>${best}/${qs.length}</b>`:""}</span><button type="button" id="retry">Recommencer</button></div>`:""}`;
   document.querySelectorAll("#quiz .opts button:not([disabled])").forEach(b=>b.onclick=()=>{
@@ -3268,6 +3273,7 @@ function drawQuiz(){
     }else save();
     drawQuiz();
   });
+  const rv=$("reveal"); if(rv)rv.onclick=()=>{reveal=!reveal;drawQuiz();$("reveal").focus();};
   const r=$("retry"); if(r)r.onclick=()=>{delete ST().ans[current];save();newQuiz();$("quiz").scrollIntoView({behavior:reduce?"auto":"smooth"});};
 }
 function drawPager(){
