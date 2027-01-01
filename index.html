@@ -2818,13 +2818,15 @@ const href=i=>`#${S.key}-periode-${i+1}`;
 
 /* ---------- Stockage (navigateur + synchro GitHub) ---------- */
 const KEY="histmaroc-v1";
-const emptySub=()=>({read:[],best:{},gbest:null,cards:{},due:{},mbest:null});
+const emptySub=()=>({read:[],best:{},gbest:null,cards:{},due:{},mbest:null,ans:{}});
 function cleanSub(x,n){
   const o=emptySub();if(!x||typeof x!=="object")return o;
   if(Array.isArray(x.read))o.read=[...new Set(x.read.filter(i=>Number.isInteger(i)&&i>=0&&i<n))];
   if(x.best&&typeof x.best==="object")for(const k in x.best){const v=x.best[k];if(/^\d+$/.test(k)&&+k<n&&Number.isInteger(v)&&v>=0&&v<=8)o.best[k]=v;}
   if(Number.isInteger(x.gbest)&&x.gbest>=0&&x.gbest<=15)o.gbest=x.gbest;
   if(Number.isInteger(x.mbest)&&x.mbest>=0&&x.mbest<=30)o.mbest=x.mbest;
+  if(x.ans&&typeof x.ans==="object")for(const k in x.ans){const v=x.ans[k];if(!/^\d+$/.test(k)||+k>=n||!v||typeof v!=="object")continue;
+    const r={};for(const q in v)if(/^\d{1,2}$/.test(q)&&Number.isInteger(v[q])&&v[q]>=0&&v[q]<=3)r[q]=v[q];if(Object.keys(r).length)o.ans[k]=r;}
   if(x.due&&typeof x.due==="object")for(const k in x.due){const v=x.due[k];if(/^[a-z]\d+-\d+$/.test(k)&&Number.isInteger(v)&&v>=0)o.due[k]=v;}
   if(x.cards&&typeof x.cards==="object")for(const k in x.cards){const v=x.cards[k];if(/^[a-z]\d+-\d+$/.test(k)&&Number.isInteger(v)&&v>=0&&v<=6)o.cards[k]=v;}
   return o;
@@ -2846,7 +2848,7 @@ function clean(r){
 function mergeMax(a,b){
   const o={v:2,updated:Date.now(),s:{}};
   for(const k of SUBKEYS){
-    const x=a.s[k],y=b.s[k],m={read:[...new Set([...x.read,...y.read])],best:{...x.best},gbest:Math.max(x.gbest??-1,y.gbest??-1),cards:{...x.cards},due:{...x.due},mbest:Math.max(x.mbest??-1,y.mbest??-1)};
+    const x=a.s[k],y=b.s[k],m={read:[...new Set([...x.read,...y.read])],best:{...x.best},gbest:Math.max(x.gbest??-1,y.gbest??-1),cards:{...x.cards},due:{...x.due},mbest:Math.max(x.mbest??-1,y.mbest??-1),ans:{...y.ans,...x.ans}};
     for(const i in y.due)m.due[i]=Math.max(m.due[i]||0,y.due[i]);
     if(m.mbest<0)m.mbest=null;
     for(const i in y.best)m.best[i]=Math.max(m.best[i]||0,y.best[i]);
@@ -3230,7 +3232,12 @@ function drawFiche(){
 
 /* ---------- Quiz de période ---------- */
 let answers={}, order=[];
-function newQuiz(){answers={};order=PER[current].quiz.map(q=>shuffle(q.a));drawQuiz();}
+/* Les réponses données restent affichées jusqu’à « Recommencer » */
+function newQuiz(){
+  const qs=PER[current].quiz, sv=ST().ans[current]||{};
+  answers={};qs.forEach((q,i)=>{if(sv[i]!==undefined)answers[i]=q.a[sv[i]];});
+  order=qs.map(q=>shuffle(q.a));drawQuiz();
+}
 function drawQuiz(){
   const p=PER[current], qs=p.quiz;
   if(order.length!==qs.length){newQuiz();return;}
@@ -3252,15 +3259,16 @@ function drawQuiz(){
     ${done?`<div class="score"><span>Score : <b>${score}/${qs.length}</b>${best!==undefined?` · meilleur score <b>${best}/${qs.length}</b>`:""}</span><button type="button" id="retry">Recommencer</button></div>`:""}`;
   document.querySelectorAll("#quiz .opts button:not([disabled])").forEach(b=>b.onclick=()=>{
     const i=+b.dataset.q; answers[i]=order[i][+b.dataset.o];
+    const sa=ST().ans;(sa[current]=sa[current]||{})[i]=qs[i].a.indexOf(answers[i]);
     if(Object.keys(answers).length===qs.length){
       const s=qs.reduce((t,q,k)=>t+(answers[k]===q.a[0]?1:0),0), st=ST();
       st.best[current]=Math.max(st.best[current]||0,s);
       if(!st.read.includes(current))st.read.push(current);
       save();drawProgress();drawFrise();drawFiche();
-    }
+    }else save();
     drawQuiz();
   });
-  const r=$("retry"); if(r)r.onclick=newQuiz;
+  const r=$("retry"); if(r)r.onclick=()=>{delete ST().ans[current];save();newQuiz();$("quiz").scrollIntoView({behavior:reduce?"auto":"smooth"});};
 }
 function drawPager(){
   const prev=current>0?`<a class="btn" href="${href(current-1)}">← ${PER[current-1].short}</a>`:"<span></span>";
@@ -3350,6 +3358,7 @@ function drawGQ(){
     $("gq").innerHTML=`<h3 style="margin-top:0">Résultat : ${score}/${n}</h3>
       <p class="intro" style="margin:0">${score>=13?"Excellent, tu maîtrises l’ensemble.":score>=9?"Bon niveau. Revois les questions ratées ci-dessous.":"Les fiches et les flashcards t’aideront à progresser."} Record : <b>${st.gbest}/${n}</b>.</p>
       ${missed.length?`<h3>À revoir</h3><ul class="missed">${missed.map(x=>`<li><b>${x.q.q}</b><br>Réponse : ${x.q.correct}. ${x.q.pi==null?"":`<a href="${href(x.q.pi)}">Voir la fiche</a>`}</li>`).join("")}</ul>`:""}
+      ${score?`<h3>Bonnes réponses</h3><ul class="missed">${gq.qs.filter((q,i)=>gq.ans[i]===q.correct).map(q=>`<li><b>${q.q}</b><br>${q.correct}</li>`).join("")}</ul>`:""}
       <div class="actions"><button type="button" class="primary" id="gqAgain">Nouvelle série</button></div>`;
     $("gqAgain").onclick=gqNew;return;
   }
